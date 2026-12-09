@@ -7,6 +7,7 @@ export function Preloader() {
     const onReady = () => setReady(true);
     if (document.readyState === "complete") {
       onReady();
+      return undefined;
     } else {
       window.addEventListener("load", onReady, { once: true });
       return () => window.removeEventListener("load", onReady);
@@ -23,7 +24,7 @@ export function Preloader() {
           <div className="absolute inset-0 rounded-full border-2 border-signal border-t-transparent animate-spin" />
         </div>
         <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground uppercase">
-          Loading AURA++
+          AURA
         </p>
       </div>
     </div>

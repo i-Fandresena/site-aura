@@ -1,4 +1,4 @@
-# AURA++ — 3D asset credits
+# AURA — 3D asset credits
 
 All assets bundled here are public domain (CC0). Attribution is not legally
 required, but is recorded so their provenance stays traceable.

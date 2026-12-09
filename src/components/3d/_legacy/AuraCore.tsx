@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Mesh } from "three";
 
-/** Central rotating icosahedron — the AURA++ core node: dark metal + glass + wireframe energy lines. */
+/** Central rotating icosahedron — the AURA core node: dark metal + glass + wireframe energy lines. */
 export function AuraCore({ color, reducedMotion }: { color: string; reducedMotion: boolean }) {
   const metalRef = useRef<Mesh>(null);
   const glassRef = useRef<Mesh>(null);

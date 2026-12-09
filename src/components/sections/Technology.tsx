@@ -1,54 +1,40 @@
-import { Boxes, Cpu, GitBranch, Server } from "lucide-react";
+import { Bot, Cloud, Code2, Globe2, Megaphone, Smartphone } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { GlassPanel, SectionLabel, TechBadge } from "@/components/aura/primitives";
+import { GlassPanel, SectionLabel } from "@/components/aura/primitives";
 import { useLanguage } from "@/i18n/LanguageContext";
 
-const ICONS: LucideIcon[] = [Boxes, Server, GitBranch, Cpu];
+const ICONS: LucideIcon[] = [Globe2, Smartphone, Code2, Bot, Cloud, Megaphone];
 
 export function Technology() {
   const { t } = useLanguage();
 
   return (
-    <section
-      id="technology"
-      data-scene="technology"
-      className="relative flex min-h-screen scroll-mt-24 flex-col justify-between py-28"
-    >
-      {/* Headline top-left, out of the way of the bookstack sitting low and
-          center. */}
-      <div className="pointer-events-auto relative z-10 mx-auto w-full max-w-[1400px] px-5 lg:px-10">
+    <section id="technology" className="scroll-mt-24 bg-surface px-5 py-24 sm:py-28 lg:px-10">
+      <div className="mx-auto max-w-[1320px]">
         <SectionLabel index={t.technology.index} title={t.technology.label} />
-        <h2 className="mt-6 max-w-md font-display text-3xl leading-tight font-bold sm:text-4xl">
-          {t.technology.heading}
-        </h2>
-        <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-          {t.technology.body}
-        </p>
-      </div>
+        <div className="mt-7 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
+          <h2 className="max-w-xl text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-5xl">
+            {t.technology.heading}
+          </h2>
+          <p className="max-w-xl text-base leading-7 text-muted-foreground lg:justify-self-end">
+            {t.technology.body}
+          </p>
+        </div>
 
-      {/* The four stacks split to the far corners, framing the grimoire
-          instead of stacking on top of it. */}
-      <div className="pointer-events-auto relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-2 gap-4 px-5 sm:grid-cols-4 lg:px-10">
-        {t.technology.stacks.map((stack, i) => {
-          const Icon = ICONS[i % ICONS.length]!;
-          return (
-            <GlassPanel
-              key={stack.title}
-              interactive
-              className={`p-5 ${i === 1 || i === 2 ? "sm:translate-y-6" : ""}`}
-            >
-              <span className="flex size-9 items-center justify-center rounded-xl border border-signal/30 bg-signal-soft text-signal">
-                <Icon className="size-4" />
-              </span>
-              <h3 className="mt-4 font-display text-base font-bold tracking-wide">{stack.title}</h3>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {stack.items.map((item) => (
-                  <TechBadge key={item} label={item} />
-                ))}
-              </div>
-            </GlassPanel>
-          );
-        })}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {t.technology.services.map((service, i) => {
+            const Icon = ICONS[i % ICONS.length]!;
+            return (
+              <GlassPanel key={service.title} interactive className="group min-h-56 p-6 sm:p-7">
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-signal-soft text-signal transition-colors group-hover:bg-signal group-hover:text-white">
+                  <Icon className="size-5" />
+                </span>
+                <h3 className="mt-7 text-lg font-semibold tracking-tight">{service.title}</h3>
+                <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">{service.copy}</p>
+              </GlassPanel>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

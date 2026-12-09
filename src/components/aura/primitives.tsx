@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/** Monospace section index label, e.g. "// 02. OUR ECOSYSTEM" */
+/** Compact section label with a small brand accent. */
 export function SectionLabel({
   index,
   title,
@@ -12,19 +12,17 @@ export function SectionLabel({
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-center gap-3 font-mono text-xs tracking-[0.3em]", className)}>
-      <span className="text-signal">//</span>
-      <span className="text-muted-foreground">{index}.</span>
+    <div className={cn("flex items-center gap-3 text-[11px] font-semibold tracking-[0.15em] uppercase", className)}>
+      <span className="size-2 rounded-full bg-signal" />
+      <span className="text-muted-foreground">{index}</span>
       <span className="text-foreground/80">{title}</span>
-      <span className="h-px flex-1 bg-gradient-to-r from-hairline to-transparent" />
+      <span className="h-px flex-1 bg-hairline" />
     </div>
   );
 }
 
 /**
- * Glassmorphic panel — softly rounded by default. `clipped` opts back into
- * the original hex-cut HUD corner as a rare accent (used sparingly now that
- * the site has moved away from the sharp cyberpunk chrome).
+ * Clean surface card with an optional subtle hover lift.
  */
 export function GlassPanel({
   children,
@@ -43,7 +41,7 @@ export function GlassPanel({
         "glass-panel relative rounded-2xl",
         clipped && "clip-hud rounded-none",
         interactive &&
-          "transition-all duration-300 hover:border-signal/40 hover:shadow-[0_0_36px_-10px_var(--signal)]",
+          "transition-all duration-300 hover:-translate-y-0.5 hover:border-signal/40 hover:shadow-xl hover:shadow-primary/5",
         className,
       )}
     >

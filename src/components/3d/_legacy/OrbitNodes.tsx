@@ -4,7 +4,7 @@ import type { Group } from "three";
 
 const SATELLITE_COUNT = 7;
 
-/** 7 glowing satellite nodes orbiting the core — one per AURA++ operator. */
+/** 7 glowing satellite nodes orbiting the core — one per AURA operator. */
 export function OrbitNodes({
   color,
   accent,

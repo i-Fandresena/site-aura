@@ -1,11 +1,11 @@
-# AURA++ — 3D asset credits (public/3D)
+# AURA — 3D asset credits (public/3D)
 
 All models here are Sketchfab downloads under CC-BY-4.0 (attribution required,
 commercial use permitted), except `city_at_night.glb` (CC-BY-NC — see note
 below). Only two of the user's uploads stay excluded — see
 `assets-archive/3d-not-used/` for why.
 
-Every world in the AURA++ Odyssey now runs on one of these — no procedural
+Every world in the legacy AURA 3D experience used one of these — no procedural
 placeholder geometry left in the scene. AURA-1, the guide (`RobotExpressive.glb`,
 CC0, three.js examples), is the one 3D asset that isn't a user upload.
 

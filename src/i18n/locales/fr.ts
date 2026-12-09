@@ -2,235 +2,196 @@ import type { Dictionary } from "./en";
 
 export const fr: Dictionary = {
   meta: {
-    title: "AURA++ — Ingénieurs informatiques expérimentés",
+    title: "AURA — Agence numérique à Madagascar",
     description:
-      "AURA++ réunit des ingénieurs informatiques expérimentés à Madagascar pour concevoir des systèmes web, mobiles et d'IA appliquée.",
+      "AURA accompagne les entreprises de la stratégie à la mise en ligne de sites, applications, outils numériques et expériences digitales, avec des ingénieurs expérimentés à Madagascar.",
   },
-
   nav: {
-    hero: "Le Quai",
-    vision: "Observatoire",
-    universe: "Monde-Berceau",
-    sanctuary: "Sanctuaire",
-    projects: "La Forge",
-    technology: "Le Codex",
-    process: "Mission Control",
+    hero: "Accueil",
+    vision: "Principes",
+    universe: "Compétences",
+    sanctuary: "Méthode",
+    timeline: "Étapes",
+    technology: "Services",
+    projects: "Solutions",
+    process: "Notre approche",
     team: "Équipe",
-    timeline: "L'Avant-Poste",
-    contact: "Le Signal",
-    systemOnline: "Systèmes AURA++ en ligne",
-    dayJourney: "☀ Traversée de jour — Madagascar",
-    nightJourney: "☾ Traversée de nuit — Madagascar",
+    contact: "Contact",
+    openMenu: "Ouvrir le menu",
+    closeMenu: "Fermer le menu",
+    systemOnline: "AURA en ligne",
+    dayJourney: "Jour",
+    nightJourney: "Nuit",
   },
-
   theme: {
-    light: "Jour",
-    dark: "Nuit",
-    switchToLight: "Passer au jour",
-    switchToDark: "Passer à la nuit",
+    light: "Clair",
+    dark: "Sombre",
+    switchToLight: "Passer au thème clair",
+    switchToDark: "Passer au thème sombre",
   },
-
-  language: {
-    label: "Langue",
-  },
-
+  language: { label: "Langue" },
   hero: {
-    eyebrow: "Ingénierie informatique — Madagascar",
-    guideIntro: "AURA-1 en ligne. Prêt à embarquer ?",
-    titlePre: "Concevoir des systèmes",
-    titleHighlight: "fiables",
-    titlePost: "pour le monde réel",
+    eyebrow: "Agence numérique · Madagascar",
+    titlePre: "Le numérique",
+    titleHighlight: "au service",
+    titlePost: "de vos ambitions.",
     subtitle:
-      "Une équipe d'ingénieurs informatiques expérimentés qui conçoit des solutions web, mobiles et d'IA appliquée.",
-    ctaPrimary: "Découvrir notre approche",
-    ctaSecondary: "Contacter AURA++",
-    scroll: "Défiler",
+      "De la stratégie à la mise en ligne, AURA accompagne les entreprises dans la création de leurs expériences numériques : sites web, applications, identité digitale, automatisation et accompagnement technique.",
+    ctaPrimary: "Parlons de votre projet",
+    ctaSecondary: "Découvrir nos services",
+    guideIntro: "Des ingénieurs en informatique expérimentés, au service de projets utiles.",
+    floatingCardTitle: "Design & produit",
+    floatingCardBody: "Du concept au lancement",
+    brandDescriptor: "Agence numérique",
+    experienceLabel: "Expérience",
+    capabilities: ["Stratégie", "Design", "Développement", "Accompagnement"],
+    visualLabel: "De l’idée à l’action",
+    previewEyebrow: "Une idée claire. Un design soigné.",
+    previewCta: "Découvrir",
+    previewCardTitle: "Une expérience numérique",
+    locationLabel: "Basée à",
   },
-
-  vision: {
-    index: "00",
-    label: "L'OBSERVATOIRE",
-    heading: "Nous construisons comme si la mission en dépendait.",
-    body: "AURA++ réunit des ingénieurs expérimentés à Madagascar pour livrer des logiciels avec la rigueur d'une équipe d'ingénierie internationale — sans raccourcis, sans excuses, avec une exécution disciplinée.",
-    pillars: [
-      {
-        title: "Discipline",
-        body: "Chaque commit est relu. Chaque déploiement est surveillé. Les standards ne plient pas sous la pression d'une deadline.",
-      },
-      {
-        title: "Curiosité",
-        body: "Nous choisissons la technologie qui résout le problème, pas celle qui fait bien sur une slide.",
-      },
-      {
-        title: "Impact",
-        body: "Un code qui n'est jamais livré ne vaut rien. Nous nous mesurons à ce qui tourne réellement en production.",
-      },
-    ],
-  },
-
-  universe: {
+  technology: {
     index: "01",
-    label: "LE MONDE-BERCEAU",
-    heading: "Des ingénieurs expérimentés. Des systèmes connectés.",
-    body: "AURA++ conçoit, déploie et maintient des systèmes de production pour le web, le mobile et l'IA appliquée.",
-    metrics: [
-      { value: "EXPERT", label: "Ingénierie" },
-      { value: "MG", label: "Basés à Madagascar" },
-      { value: "WEB + IA", label: "Domaines produits" },
-      { value: "FULLSTACK", label: "Conception & exploitation" },
+    label: "Services",
+    heading: "Tout pour faire avancer votre activité dans le numérique.",
+    body:
+      "Une équipe expérimentée pour vous accompagner du premier échange à la conception, au développement et à l’amélioration continue.",
+    services: [
+      {
+        title: "Sites web & e-commerce",
+        copy: "Des sites et boutiques en ligne adaptés au mobile, avec une identité soignée et un parcours simple pour vos clients.",
+      },
+      {
+        title: "Applications web & mobiles",
+        copy: "Des produits numériques et plateformes sur mesure, pensés autour des usages de votre entreprise et de vos clients.",
+      },
+      {
+        title: "UX, UI & identité numérique",
+        copy: "Des parcours clairs et une direction visuelle cohérente qui donnent du sens à chaque interaction.",
+      },
+      {
+        title: "Automatisation & IA appliquée",
+        copy: "Des automatisations utiles pour réduire les tâches répétitives et mieux exploiter les informations de votre activité.",
+      },
+      {
+        title: "Cloud, maintenance & support",
+        copy: "Déploiement, suivi, mises à jour et assistance technique pour assurer la continuité de vos services numériques.",
+      },
+      {
+        title: "Stratégie & visibilité numérique",
+        copy: "Un cap numérique clair, des bases solides pour le référencement et des contenus alignés avec vos objectifs.",
+      },
     ],
   },
-
-  sanctuary: {
-    index: "02",
-    label: "LE SANCTUAIRE",
-    heading: "Un refuge où les idées ont le temps de respirer.",
-    body: "Entre deux sprints, le collectif se retrouve ici — loin des dashboards, le temps qu'il faut pour qu'une idée improbable devienne un prototype qui tourne.",
-    rituals: [
-      {
-        title: "Hack Friday",
-        copy: "Un après-midi par semaine sans ticket, sans backlog — juste ce que quelqu'un mourait d'envie d'essayer.",
-      },
-      {
-        title: "Revue Café",
-        copy: "Une revue de code autour d'un café, où l'on partage le raisonnement derrière chaque décision technique.",
-      },
-      {
-        title: "Semaine Hors-Stack",
-        copy: "Une fois par trimestre, chacun construit quelque chose dans un langage ou un framework qu'il n'a jamais utilisé en production.",
-      },
-    ],
-  },
-
   projects: {
-    index: "03",
-    label: "LA FORGE",
-    heading: "Systèmes livrés par le collectif",
+    index: "02",
+    label: "Exemples de solutions",
+    heading: "Des solutions numériques adaptées à votre activité.",
+    note:
+      "Quelques exemples de formats que nous pouvons concevoir. Chaque projet est cadré selon vos objectifs, vos utilisateurs et vos ressources.",
+    exampleLabel: "Exemple",
     items: [
       {
-        id: "PRJ_001",
-        name: "Nexus Grid",
-        category: "Systèmes distribués",
-        copy: "Couche d'orchestration temps réel qui route les charges de travail sur des nœuds de calcul communautaires.",
+        id: "example_01",
+        name: "Sites web & commerce",
+        category: "Web",
+        copy: "Un site professionnel ou une boutique en ligne qui présente clairement votre offre et facilite le passage à l’action.",
       },
       {
-        id: "PRJ_002",
-        name: "Sentinel AI",
-        category: "Machine Learning appliqué",
-        copy: "Pipeline de détection d'anomalies pour logs de production, avec seuils d'inférence auto-ajustés.",
+        id: "example_02",
+        name: "Applications métier",
+        category: "Produit",
+        copy: "Un espace web ou mobile qui rassemble vos processus, vos informations et les personnes qui les utilisent.",
       },
       {
-        id: "PRJ_003",
-        name: "Helix Studio",
-        category: "Plateforme web",
-        copy: "Environnement collaboratif d'ingénierie pour développer et maintenir des dépôts partagés.",
-      },
-      {
-        id: "PRJ_004",
-        name: "Vector Relay",
-        category: "Outillage développeur",
-        copy: "Passerelle d'embeddings offrant à chaque projet AURA++ une recherche sémantique instantanée dans sa documentation.",
-      },
-      {
-        id: "PRJ_005",
-        name: "Orbit CI",
-        category: "Outillage développeur",
-        copy: "Pipelines CI/CD zéro-config qui adaptent leurs étapes à la stack réellement utilisée par chaque dépôt.",
-      },
-      {
-        id: "PRJ_006",
-        name: "Lumen Docs",
-        category: "IA appliquée",
-        copy: "Assistant de documentation qui répond aux questions techniques en lisant directement la base de code.",
+        id: "example_03",
+        name: "Outils & automatisations IA",
+        category: "Automatisation",
+        copy: "Un outil numérique ciblé pour relier vos systèmes, simplifier les tâches courantes ou retrouver l’information utile.",
       },
     ],
   },
-
-  technology: {
-    index: "04",
-    label: "LE CODEX",
-    heading: "Le grimoire d'algorithmes du collectif.",
-    body: "Pas de magie — juste des outils maîtrisés au point d'en avoir l'air.",
-    stacks: [
-      { title: "Frontend", items: ["React", "TypeScript", "Tailwind", "Three.js"] },
-      { title: "Backend", items: ["Node", "Postgres", "Redis", "gRPC"] },
-      { title: "DevOps", items: ["Docker", "GitHub Actions", "Cloudflare", "Terraform"] },
-      { title: "IA appliquée", items: ["PyTorch", "OpenAI API", "Kafka", "Vector DBs"] },
-    ],
-  },
-
   process: {
-    index: "05",
-    label: "MISSION CONTROL",
-    heading: "Livrer chaque semaine, relire chaque jour, ne jamais deviner.",
-    body: "Pas d'héroïsme de dernière minute ni de nuit blanche avant une démo. Une méthode disciplinée, du cadrage du projet jusqu'au support en production.",
+    index: "03",
+    label: "Notre approche",
+    heading: "Un chemin clair, de l’idée au lancement.",
+    body:
+      "Les décisions sont partagées, vous suivez l’avancement et le produit se construit par étapes pour rester utile après sa mise en ligne.",
     steps: [
       {
-        title: "Cadrage",
-        copy: "Chaque mission démarre avec un brief clair et un calendrier réaliste — personne ne construit sur une cible mouvante.",
+        title: "Comprendre",
+        copy: "Nous clarifions le besoin, les utilisateurs, les priorités et les contraintes avant de proposer une direction.",
       },
       {
-        title: "Construction",
-        copy: "Les ingénieurs expérimentés collaborent entre spécialités et maintiennent chaque système au niveau production.",
+        title: "Concevoir",
+        copy: "Nous transformons le brief en plan d’action, interface lisible et critères de réussite partagés.",
       },
       {
-        title: "Revue",
-        copy: "La revue de code n'est pas négociable. Chaque merge passe sous un second regard avant d'être livré.",
+        title: "Développer",
+        copy: "Des ingénieurs expérimentés construisent la solution étape par étape et vérifient chaque détail.",
       },
       {
-        title: "Livraison",
-        copy: "Déploiement continu, supervisé en temps réel, retour arrière en quelques secondes en cas de doute.",
+        title: "Lancer & accompagner",
+        copy: "Nous préparons la mise en ligne, vous accompagnons au lancement et restons disponibles pour la suite.",
       },
     ],
   },
-
   team: {
-    index: "06",
-    label: "ÉQUIPE – AURA",
-    heading: "Ingénieurs informatiques expérimentés.",
-    body: "Une équipe basée à Madagascar qui conçoit et maintient des logiciels fiables.",
+    index: "04",
+    label: "Équipe – AURA",
+    heading: "Des ingénieurs expérimentés à vos côtés.",
+    body:
+      "Une équipe basée à Madagascar, composée d’ingénieurs en informatique expérimentés et attentive à la qualité de chaque projet.",
     role: "Ingénieur en informatique expérimenté",
-    profileLink: "Voir le profil",
+    profileLink: "Voir le portfolio",
   },
-
-  timeline: {
-    index: "07",
-    label: "L'AVANT-POSTE",
-    heading: "L'ingénierie logicielle en production.",
-    milestones: [
-      {
-        date: "2024",
-        title: "AURA++ prend forme",
-        copy: "Une équipe basée à Madagascar se donne pour mission de créer des systèmes logiciels fiables et utiles.",
-      },
-      {
-        date: "2025",
-        title: "Premier déploiement en production",
-        copy: "Nexus Grid entre en service, marquant une étape dans le développement des solutions AURA++.",
-      },
-      {
-        date: "2025",
-        title: "Des ingénieurs expérimentés rejoignent AURA++",
-        copy: "Des spécialistes du logiciel et de l'infrastructure apportent leur expérience aux projets AURA++.",
-      },
-      {
-        date: "2026",
-        title: "Lancement d'AURA++ Labs",
-        copy: "Un pôle dédié à l'IA appliquée et au mobile élargit les capacités d'ingénierie d'AURA++.",
-      },
-    ],
-  },
-
   contact: {
-    index: "08",
-    label: "LE SIGNAL",
-    heading: "Joindre le responsable AURA++",
+    index: "05",
+    label: "Nous contacter",
+    heading: "Parlons de votre prochain projet numérique.",
     channelOpen: "Contact direct",
     emailLabel: "E-mail",
     emailAddress: "aura30072026@gmail.com",
     whatsappLabel: "Contact (WhatsApp)",
     whatsappNumber: "+261 38 64 234 49",
-    note: "Joignez directement le responsable par e-mail ou WhatsApp.",
-    footerNote: "© 2026 — Ingénieurs informatiques expérimentés | Madagascar",
+    note: "Présentez-nous votre besoin et échangeons sur les prochaines étapes.",
+    footerNote: "© 2026 · Services numériques par AURA · Madagascar",
+  },
+  vision: {
+    index: "06",
+    label: "Nos principes",
+    heading: "Un numérique pensé avec un objectif clair.",
+    body: "Nous partons des personnes qui utiliseront le produit et des résultats attendus.",
+    pillars: [
+      { title: "Clarté", body: "Comprendre le besoin avant de choisir une solution." },
+      { title: "Soin", body: "Apporter de l’attention à la conception et au développement." },
+      { title: "Continuité", body: "Préparer la suite après la mise en ligne." },
+    ],
+  },
+  universe: {
+    index: "07",
+    label: "Compétences",
+    heading: "Une vision connectée, de l’idée à la réalisation.",
+    body: "Une équipe qui réunit stratégie, design et ingénierie.",
+    metrics: [
+      { value: "WEB", label: "Services numériques" },
+      { value: "MAD", label: "Madagascar" },
+      { value: "UX", label: "Expérience utilisateur" },
+      { value: "BUILD", label: "Ingénierie produit" },
+    ],
+  },
+  sanctuary: {
+    index: "08",
+    label: "Notre méthode",
+    heading: "Une collaboration attentive à chaque étape.",
+    body: "Nous accordons du temps aux échanges, aux revues et aux améliorations concrètes.",
+    rituals: [],
+  },
+  timeline: {
+    index: "09",
+    label: "Étapes",
+    heading: "Nos projets prennent forme avec méthode.",
+    milestones: [],
   },
 };

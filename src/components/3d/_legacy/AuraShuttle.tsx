@@ -7,7 +7,7 @@ const CYCLE_SECONDS = 85;
 const OMEGA = (Math.PI * 2) / CYCLE_SECONDS;
 
 /**
- * AURA++'s own small courier craft — built procedurally instead of using the
+ * AURA's own small courier craft — built procedurally instead of using the
  * archived Star Trek fan model (CC-BY-NC-ND: no derivatives, no commercial
  * use — recoloring it to match the site would itself violate the licence).
  * It drifts a slow, continuous loop down the full length of the world

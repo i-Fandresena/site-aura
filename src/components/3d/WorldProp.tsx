@@ -10,7 +10,7 @@ import { computeSceneFocus } from "@/hooks/useSceneProgress";
  * A downloaded GLB placed as one world's landmark set-piece — normalized to
  * `targetWidth`, grounded so its base rests at `position`, faded in with
  * scene focus, and optionally muted toward grayscale. Generic across every
- * "real model" world in the AURA++ Odyssey (city skylines, the Sanctuary
+ * "real model" world in the legacy AURA experience (city skylines, the Sanctuary
  * island, the Codex bookstacks) — the narrative role comes entirely from
  * which `url` and copy surround it, not from a dedicated component per asset.
  */

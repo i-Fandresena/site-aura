@@ -1,5 +1,5 @@
 /**
- * The AURA++ Odyssey — ten worlds strung along a single corridor. The
+ * Legacy 3D experience — ten worlds strung along a single corridor. The
  * visitor travels this path once, scrolling forward through it alongside
  * AURA-1 (the hologram robot). Day theme = this journey at dawn; night theme
  * = the same journey after dark — same worlds, different sky.

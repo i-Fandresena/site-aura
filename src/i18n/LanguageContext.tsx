@@ -18,7 +18,7 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 /** Locale-aware content provider. Defaults to French on the server and on
- * first paint (matches AURA++'s Malagasy/francophone base), then syncs from
+ * first paint (matches AURA's Malagasy/francophone base), then syncs from
  * localStorage or the browser's language on mount — same pattern as
  * ThemeToggle, to avoid an SSR/client hydration mismatch. */
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -32,6 +32,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
     setLocaleState(window.navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en");
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const setLocale = (next: Locale) => {
     setLocaleState(next);

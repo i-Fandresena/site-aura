@@ -23,11 +23,12 @@ export function ImageLandmark({
 }) {
   const texture = useTexture(url);
   const group = useRef<Group>(null);
+  const image = texture.image as HTMLImageElement;
 
   const geometry = useMemo(
     () =>
-      new PlaneGeometry(targetWidth, targetWidth * (texture.image.height / texture.image.width)),
-    [texture, targetWidth],
+      new PlaneGeometry(targetWidth, targetWidth * (image.height / image.width)),
+    [image, targetWidth],
   );
 
   const material = useMemo(

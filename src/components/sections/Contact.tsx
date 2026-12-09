@@ -1,5 +1,6 @@
 import { Mail, MessageCircle } from "lucide-react";
 import { SectionLabel, StatusTag } from "@/components/aura/primitives";
+import { AuraLogo } from "@/components/aura/AuraLogo";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 export function Contact() {
@@ -9,30 +10,32 @@ export function Contact() {
     <footer
       id="contact"
       data-scene="contact"
-      className="relative flex min-h-screen scroll-mt-24 items-center overflow-hidden py-24"
+      className="scroll-mt-24 overflow-hidden bg-primary px-5 py-20 text-primary-foreground sm:py-24 lg:px-10"
     >
-      <div className="pointer-events-auto relative z-10 mx-auto w-full max-w-[1400px] px-5 lg:px-10">
-        <SectionLabel index={t.contact.index} title={t.contact.label} />
+      <div className="relative z-10 mx-auto w-full max-w-[1320px]">
+        <div className="text-primary-foreground [&_span]:text-primary-foreground/65 [&_span.text-signal]:text-signal">
+          <SectionLabel index={t.contact.index} title={t.contact.label} />
+        </div>
 
-        <div className="glass-panel mt-8 rounded-3xl px-6 py-14 text-center sm:px-14">
-          <StatusTag label={t.contact.channelOpen} tone="signal" />
-          <h2 className="mx-auto mt-6 max-w-3xl font-display text-3xl leading-tight font-bold sm:text-5xl">
+        <div className="mt-8 rounded-[2rem] border border-white/10 bg-white/[0.04] px-5 py-12 text-center sm:px-10 sm:py-16">
+          <StatusTag label={t.contact.channelOpen} tone="signal" className="text-signal" />
+          <h2 className="mx-auto mt-6 max-w-3xl text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-5xl">
             {t.contact.heading}
           </h2>
 
           <div className="mx-auto mt-10 grid max-w-3xl gap-4 text-left sm:grid-cols-2">
             <a
               href={`mailto:${t.contact.emailAddress}`}
-              className="glass-panel group flex items-center gap-4 rounded-2xl px-5 py-5 transition-colors hover:border-signal/50 sm:px-7"
+              className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-5 transition-colors hover:border-signal/60 hover:bg-white/[0.08] sm:px-7"
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-signal/30 bg-signal-soft text-signal transition-shadow group-hover:shadow-[0_0_20px_-4px_var(--signal)]">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-signal-soft text-signal">
                 <Mail className="size-5" />
               </span>
               <span className="min-w-0">
-                <span className="block font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
+                <span className="block text-[10px] font-semibold tracking-[0.16em] text-primary-foreground/60 uppercase">
                   {t.contact.emailLabel}
                 </span>
-                <span className="mt-1 block break-all font-mono text-sm text-foreground">
+                <span className="mt-1 block break-all text-sm font-medium text-primary-foreground">
                   {t.contact.emailAddress}
                 </span>
               </span>
@@ -42,33 +45,31 @@ export function Contact() {
               href="https://wa.me/261386423449"
               target="_blank"
               rel="noreferrer"
-              className="glass-panel group flex items-center gap-4 rounded-2xl px-5 py-5 transition-colors hover:border-signal/50 sm:px-7"
+              className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-5 transition-colors hover:border-signal/60 hover:bg-white/[0.08] sm:px-7"
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-signal/30 bg-signal-soft text-signal transition-shadow group-hover:shadow-[0_0_20px_-4px_var(--signal)]">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-signal-soft text-signal">
                 <MessageCircle className="size-5" />
               </span>
               <span className="min-w-0">
-                <span className="block font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
+                <span className="block text-[10px] font-semibold tracking-[0.16em] text-primary-foreground/60 uppercase">
                   {t.contact.whatsappLabel}
                 </span>
-                <span className="mt-1 block font-mono text-sm text-foreground">
+                <span className="mt-1 block text-sm font-medium text-primary-foreground">
                   {t.contact.whatsappNumber}
                 </span>
               </span>
             </a>
           </div>
 
-          <p className="mt-4 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
+          <p className="mt-5 text-xs text-primary-foreground/60">
             {t.contact.note}
           </p>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-hairline py-8 sm:flex-row">
-          <p className="font-display text-sm font-bold tracking-[0.2em] neon-text">
-            AURA<span className="text-foreground">++</span>
-          </p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-6 border-t border-white/15 py-8 sm:flex-row">
+          <AuraLogo className="[&>span:last-child]:text-primary-foreground [&_svg]:text-primary-foreground" />
 
-          <p className="font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
+          <p className="text-xs text-primary-foreground/60">
             {t.contact.footerNote}
           </p>
         </div>

@@ -1,74 +1,59 @@
-import { ArrowUpRight } from "lucide-react";
-import { GlassPanel, SectionLabel, TechBadge } from "@/components/aura/primitives";
+import { ArrowUpRight, LayoutTemplate, Smartphone, Workflow } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { SectionLabel } from "@/components/aura/primitives";
 import { useLanguage } from "@/i18n/LanguageContext";
 
-const STACKS: Record<string, string[]> = {
-  PRJ_001: ["Rust", "Docker", "gRPC"],
-  PRJ_002: ["Python", "PyTorch", "Kafka"],
-  PRJ_003: ["React", "Node", "Postgres"],
-  PRJ_004: ["Go", "Redis", "OpenAPI"],
-  PRJ_005: ["TypeScript", "GitHub Actions", "Docker"],
-  PRJ_006: ["Python", "OpenAI API", "Vector DB"],
-};
-
-const SNIPPETS: Record<string, string[]> = {
-  PRJ_001: ["$ nexus deploy --cluster edge-7", "> nodes: 128 online", "> latency: 14ms avg"],
-  PRJ_002: ["model.fit(stream, epochs=12)", "> f1_score: 0.947", "> drift: nominal"],
-  PRJ_003: ["const squad = useSquad('helix')", "> team: experienced engineers", "> commits/wk: 214"],
-  PRJ_004: ["GET /v1/relay/query", "> vectors: 4.2M", "> p99: 38ms"],
-  PRJ_005: ["$ orbit ci run --repo aura-labs", "> steps detected: 6", "> cache hit: 91%"],
-  PRJ_006: ["lumen.ask('how does auth work?')", "> sources: 14 files", "> confidence: 0.92"],
-};
+const ICONS: LucideIcon[] = [LayoutTemplate, Smartphone, Workflow];
 
 export function Projects() {
   const { t } = useLanguage();
 
   return (
-    <section
-      id="projects"
-      data-scene="projects"
-      className="relative flex min-h-screen scroll-mt-24 items-center py-24"
-    >
-      <div className="pointer-events-auto relative z-10 mx-auto w-full max-w-[1400px] px-5 lg:px-10">
+    <section id="projects" className="scroll-mt-24 px-5 py-24 sm:py-28 lg:px-10">
+      <div className="mx-auto max-w-[1320px]">
         <SectionLabel index={t.projects.index} title={t.projects.label} />
+        <div className="mt-7 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <h2 className="max-w-2xl text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-5xl">
+            {t.projects.heading}
+          </h2>
+          <p className="max-w-md text-sm leading-6 text-muted-foreground">{t.projects.note}</p>
+        </div>
 
-        <h2 className="mt-8 max-w-2xl font-display text-3xl leading-tight font-bold sm:text-5xl">
-          {t.projects.heading}
-        </h2>
-
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          {t.projects.items.map((p) => (
-            <GlassPanel key={p.id} interactive className="group overflow-hidden p-7">
-              <div className="flex items-start justify-between gap-6">
-                <div>
-                  <p className="font-mono text-[10px] tracking-[0.25em] text-signal">{p.id}</p>
-                  <h3 className="mt-2 font-display text-2xl font-bold tracking-wide transition-colors group-hover:text-signal">
-                    {p.name}
-                  </h3>
-                  <p className="mt-1 font-mono text-[10px] tracking-[0.18em] text-cyan uppercase">
-                    {p.category}
-                  </p>
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {t.projects.items.map((project, i) => {
+            const Icon = ICONS[i % ICONS.length]!;
+            return (
+              <article key={project.id} className="group rounded-3xl border border-hairline bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5 sm:p-5">
+                <div className={`relative flex h-56 items-center justify-center overflow-hidden rounded-2xl ${i === 0 ? "bg-signal-soft" : i === 1 ? "bg-cyan-soft" : "bg-surface"}`}>
+                  <div className="absolute inset-5 rounded-xl border border-foreground/10" />
+                  <div className="absolute left-8 top-8 flex gap-1.5">
+                    <span className="size-2 rounded-full bg-signal" />
+                    <span className="size-2 rounded-full bg-cyan" />
+                    <span className="size-2 rounded-full bg-muted-foreground/30" />
+                  </div>
+                  <div className="relative flex size-20 items-center justify-center rounded-[1.75rem] bg-card text-signal shadow-lg shadow-primary/5 transition-transform duration-300 group-hover:scale-105">
+                    <Icon className="size-9" strokeWidth={1.5} />
+                  </div>
+                  <span className="absolute bottom-8 right-8 rounded-full border border-hairline bg-card px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                    {project.category}
+                  </span>
                 </div>
-                <ArrowUpRight className="size-5 shrink-0 text-muted-foreground transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-signal" />
-              </div>
 
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{p.copy}</p>
-
-              <div className="mt-6 rounded-xl border border-hairline bg-background/70 p-4 font-mono text-[11px] leading-relaxed">
-                {(SNIPPETS[p.id] ?? []).map((line, i) => (
-                  <p key={line} className={i === 0 ? "text-cyan" : "text-muted-foreground"}>
-                    {line}
-                  </p>
-                ))}
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-2">
-                {(STACKS[p.id] ?? []).map((s) => (
-                  <TechBadge key={s} label={s} tone="signal" />
-                ))}
-              </div>
-            </GlassPanel>
-          ))}
+                <div className="flex items-start justify-between gap-4 px-2 pb-3 pt-6">
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-[0.16em] text-signal uppercase">
+                      {t.projects.exampleLabel} 0{i + 1}
+                    </p>
+                    <h3 className="mt-2 text-xl font-semibold tracking-tight">{project.name}</h3>
+                  </div>
+                  <span aria-hidden="true" className="mt-1 flex size-10 items-center justify-center rounded-full border border-hairline text-muted-foreground transition-colors group-hover:border-signal group-hover:bg-signal group-hover:text-white">
+                    <ArrowUpRight className="size-4" />
+                  </span>
+                </div>
+                <p className="px-2 pb-3 text-sm leading-6 text-muted-foreground">{project.copy}</p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

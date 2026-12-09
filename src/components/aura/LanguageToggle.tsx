@@ -11,7 +11,7 @@ export function LanguageToggle({ className }: { className?: string }) {
       onClick={() => setLocale(locale === "fr" ? "en" : "fr")}
       aria-label={t.language.label}
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-hairline bg-glass px-3 py-2 font-mono text-[10px] tracking-[0.2em] uppercase backdrop-blur-md transition-all hover:border-signal/50 hover:text-signal",
+        "inline-flex items-center gap-2 rounded-full border border-hairline bg-card px-3 py-2 text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors hover:border-signal/50 hover:text-signal",
         className,
       )}
     >

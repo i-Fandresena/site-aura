@@ -13,7 +13,7 @@ const IDLE = "Idle";
 useGLTF.preload(MODEL_URL);
 
 /**
- * Interactive holographic robot — the AURA++ "operator" projection.
+ * Interactive holographic robot — the AURA "operator" projection.
  * Idles by default, waves when the pointer enters, and cycles through
  * greeting animations on click. Model: Tomás Laulhé (Quaternius), CC0.
  */

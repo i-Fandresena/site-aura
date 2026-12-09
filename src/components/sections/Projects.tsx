@@ -14,7 +14,7 @@ const STACKS: Record<string, string[]> = {
 const SNIPPETS: Record<string, string[]> = {
   PRJ_001: ["$ nexus deploy --cluster edge-7", "> nodes: 128 online", "> latency: 14ms avg"],
   PRJ_002: ["model.fit(stream, epochs=12)", "> f1_score: 0.947", "> drift: nominal"],
-  PRJ_003: ["const squad = useSquad('helix')", "> members: 9", "> commits/wk: 214"],
+  PRJ_003: ["const squad = useSquad('helix')", "> team: experienced engineers", "> commits/wk: 214"],
   PRJ_004: ["GET /v1/relay/query", "> vectors: 4.2M", "> p99: 38ms"],
   PRJ_005: ["$ orbit ci run --repo aura-labs", "> steps detected: 6", "> cache hit: 91%"],
   PRJ_006: ["lumen.ask('how does auth work?')", "> sources: 14 files", "> confidence: 0.92"],

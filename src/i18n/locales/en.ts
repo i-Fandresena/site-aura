@@ -5,9 +5,9 @@
  */
 export const en = {
   meta: {
-    title: "AURA++ — Elite Dev Collective from ENI Fianarantsoa",
+    title: "AURA++ — Experienced Computer Engineers",
     description:
-      "AURA++ is a 7-member squad of ENI Fianarantsoa CS students and industry engineers building web, mobile, and applied AI systems.",
+      "AURA++ is a team of experienced computer engineers in Madagascar building web, mobile, and applied AI systems.",
   },
 
   nav: {
@@ -18,12 +18,12 @@ export const en = {
     projects: "The Forge",
     technology: "The Codex",
     process: "Mission Control",
-    team: "The Core",
+    team: "Team",
     timeline: "The Outpost",
     contact: "The Signal",
-    systemOnline: "System Online — ENI Campus",
-    dayJourney: "☀ Day crossing — ENI Campus",
-    nightJourney: "☾ Night crossing — ENI Campus",
+    systemOnline: "AURA++ Systems Online",
+    dayJourney: "☀ Day crossing — Madagascar",
+    nightJourney: "☾ Night crossing — Madagascar",
   },
 
   theme: {
@@ -38,15 +38,15 @@ export const en = {
   },
 
   hero: {
-    eyebrow: "ENI Fianarantsoa — Madagascar",
+    eyebrow: "Software Engineering — Madagascar",
     guideIntro: "AURA-1 online. Ready to embark?",
-    titlePre: "Building the next",
-    titleHighlight: "core",
-    titlePost: "of software engineers",
+    titlePre: "Building",
+    titleHighlight: "reliable systems",
+    titlePost: "for the real world",
     subtitle:
-      "An elite 7-member squad from ENI Fianarantsoa uniting Computer Science students and active industry developers.",
-    ctaPrimary: "Board the Odyssey",
-    ctaSecondary: "Reach the Signal",
+      "An experienced team of computer engineers building web, mobile, and applied AI solutions.",
+    ctaPrimary: "Explore our approach",
+    ctaSecondary: "Contact AURA++",
     scroll: "Scroll",
   },
 
@@ -54,7 +54,7 @@ export const en = {
     index: "00",
     label: "THE OBSERVATORY",
     heading: "We build like the mission depends on it.",
-    body: "AURA++ exists to prove that a small, focused team from Madagascar can ship software with the same rigor as any international engineering org — no shortcuts, no excuses, just disciplined execution.",
+    body: "AURA++ brings experienced engineers in Madagascar together to deliver software with the rigor of an international engineering team — no shortcuts, no excuses, just disciplined execution.",
     pillars: [
       {
         title: "Discipline",
@@ -74,13 +74,13 @@ export const en = {
   universe: {
     index: "01",
     label: "THE HOME WORLD",
-    heading: "A single core, seven signals in orbit.",
-    body: "AURA++ operates as one persistent system — every member is a node feeding the same core, from campus coursework to production deployments.",
+    heading: "Experienced engineers. Connected systems.",
+    body: "AURA++ designs, ships, and maintains production systems across web, mobile, and applied AI.",
     metrics: [
-      { value: "07", label: "Core Operators" },
-      { value: "ENI", label: "Origin (Fianarantsoa)" },
-      { value: "100%", label: "Computer Science & Software Eng" },
-      { value: "FULLSTACK", label: "DevOps & AI Ready" },
+      { value: "EXPERT", label: "Engineering" },
+      { value: "MAD", label: "Based in Madagascar" },
+      { value: "WEB + AI", label: "Product Domains" },
+      { value: "FULLSTACK", label: "Build & Operations" },
     ],
   },
 
@@ -96,7 +96,7 @@ export const en = {
       },
       {
         title: "Coffee Review",
-        copy: "Code review that happens over coffee, out loud, so junior operators hear the reasoning, not just the verdict.",
+        copy: "Code reviews over coffee, with the reasoning behind each engineering decision shared openly.",
       },
       {
         title: "Off-Stack Week",
@@ -126,7 +126,7 @@ export const en = {
         id: "PRJ_003",
         name: "Helix Studio",
         category: "Web Platform",
-        copy: "Collaborative build environment where student squads pair on shared repositories.",
+        copy: "Collaborative engineering workspace for building and maintaining shared repositories.",
       },
       {
         id: "PRJ_004",
@@ -166,7 +166,7 @@ export const en = {
     index: "05",
     label: "MISSION CONTROL",
     heading: "Ship weekly, review daily, never guess.",
-    body: "No hero engineering, no all-nighters before a demo. Just a rhythm the whole squad can sustain — from a first-year student's first pull request to a production hotfix.",
+    body: "No hero engineering, no all-nighters before a demo. Just a disciplined rhythm from clear project scoping to production support.",
     steps: [
       {
         title: "Scope",
@@ -174,7 +174,7 @@ export const en = {
       },
       {
         title: "Build",
-        copy: "Operators pair across tiers: students learn the codebase, working engineers keep it production-grade.",
+        copy: "Experienced engineers collaborate across disciplines and keep every system production-grade.",
       },
       {
         title: "Review",
@@ -189,73 +189,37 @@ export const en = {
 
   team: {
     index: "06",
-    label: "THE CORE",
-    heading: "One squad. Three operating tiers.",
-    body: "Seven operators, routed into tiers, matched to missions, and measured by what ships.",
-    tiers: [
-      {
-        id: "T-01",
-        title: "Academic Core",
-        role: "ENI Master's & CS Students",
-        copy: "ENI students mastering core software engineering, algorithms, and databases.",
-        status: "Intake Open",
-        stack: ["C++", "Java", "SQL"],
-        stat: "04",
-        statLabel: "Students",
-      },
-      {
-        id: "T-02",
-        title: "Industry Operators",
-        role: "Working Engineers & DevOps",
-        copy: "Active developers & DevOps engineers shipping production-grade code daily.",
-        status: "Active Duty",
-        stack: ["Node", "Docker", "Cloud"],
-        stat: "03",
-        statLabel: "Operators",
-      },
-      {
-        id: "T-03",
-        title: "AURA++ Labs",
-        role: "Cross-Functional Strike Team",
-        copy: "Agile strike team for web platforms, mobile apps, and applied AI.",
-        status: "Deploying",
-        stack: ["React", "Flutter", "PyTorch"],
-        stat: "07",
-        statLabel: "Core Squad",
-      },
-    ],
-    stats: [
-      { value: "07", label: "Engineers" },
-      { value: "ENI", label: "Fianarantsoa" },
-      { value: "12", label: "Shipped Builds" },
-      { value: "24/7", label: "Uptime Mindset" },
-    ],
+    label: "AURA TEAM",
+    heading: "Experienced computer engineers.",
+    body: "A Madagascar-based team building and maintaining reliable software systems.",
+    role: "Experienced Computer Engineer",
+    profileLink: "View profile",
   },
 
   timeline: {
     index: "07",
     label: "THE OUTPOST",
-    heading: "From classroom to production.",
+    heading: "Software engineering in production.",
     milestones: [
       {
         date: "2024",
-        title: "Founded at ENI Fianarantsoa",
-        copy: "Four students, one shared repository, and a rule: everything we ship has to actually run.",
+        title: "AURA++ takes shape",
+        copy: "A Madagascar-based team sets out to build reliable, useful software systems.",
       },
       {
         date: "2025",
         title: "First production deployment",
-        copy: "Nexus Grid goes live — the collective's first system running outside a classroom.",
+        copy: "Nexus Grid goes live, marking a milestone in the development of AURA++ solutions.",
       },
       {
         date: "2025",
-        title: "Team reaches 7 operators",
-        copy: "Industry engineers join the academic core, forming the three-tier structure AURA++ runs on today.",
+        title: "Experienced engineers join AURA++",
+        copy: "Software and infrastructure specialists bring their experience to AURA++ projects.",
       },
       {
         date: "2026",
         title: "AURA++ Labs launches",
-        copy: "A dedicated cross-functional track for applied AI and mobile — the collective's fastest-moving unit.",
+        copy: "A dedicated practice for applied AI and mobile expands AURA++'s engineering capabilities.",
       },
     ],
   },
@@ -263,15 +227,14 @@ export const en = {
   contact: {
     index: "08",
     label: "THE SIGNAL",
-    heading: "Ready to accelerate your projects with",
-    channelOpen: "Channel Open",
-    promptUser: "aura@eni-campus:~$",
-    emailPlaceholder: "enter_your_email",
-    send: "Send",
-    note: "Encrypted transmission — no spam protocols",
-    toastInvalid: "INVALID_ADDRESS — transmission aborted",
-    toastSuccess: "REQUEST TRANSMITTED — the collective will respond shortly",
-    footerNote: "© 2026 — All systems nominal",
+    heading: "Contact the AURA++ lead",
+    channelOpen: "Direct contact",
+    emailLabel: "E-mail",
+    emailAddress: "aura30072026@gmail.com",
+    whatsappLabel: "Contact (WhatsApp)",
+    whatsappNumber: "+261 38 64 234 49",
+    note: "Reach the team lead directly by e-mail or WhatsApp.",
+    footerNote: "© 2026 — Experienced computer engineers | Madagascar",
   },
 };
 

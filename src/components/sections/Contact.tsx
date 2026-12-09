@@ -1,28 +1,9 @@
-import { useState, type FormEvent } from "react";
-import { ChevronRight, Github, Linkedin, MessageSquare } from "lucide-react";
-import { toast } from "sonner";
+import { Mail, MessageCircle } from "lucide-react";
 import { SectionLabel, StatusTag } from "@/components/aura/primitives";
 import { useLanguage } from "@/i18n/LanguageContext";
 
-const SOCIALS = [
-  { icon: Github, path: "/github", href: "https://github.com" },
-  { icon: MessageSquare, path: "/discord", href: "https://discord.com" },
-  { icon: Linkedin, path: "/linkedin", href: "https://linkedin.com" },
-];
-
 export function Contact() {
-  const [email, setEmail] = useState("");
   const { t } = useLanguage();
-
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!email.includes("@")) {
-      toast.error(t.contact.toastInvalid);
-      return;
-    }
-    toast.success(t.contact.toastSuccess);
-    setEmail("");
-  };
 
   return (
     <footer
@@ -36,30 +17,46 @@ export function Contact() {
         <div className="glass-panel mt-8 rounded-3xl px-6 py-14 text-center sm:px-14">
           <StatusTag label={t.contact.channelOpen} tone="signal" />
           <h2 className="mx-auto mt-6 max-w-3xl font-display text-3xl leading-tight font-bold sm:text-5xl">
-            {t.contact.heading} <span className="neon-text">AURA++</span>?
+            {t.contact.heading}
           </h2>
 
-          <form
-            onSubmit={onSubmit}
-            className="mx-auto mt-10 flex max-w-xl items-center gap-3 rounded-full border border-hairline bg-background/70 px-5 py-3 font-mono text-sm transition-colors focus-within:border-signal/60"
-          >
-            <span className="hidden text-signal sm:inline">{t.contact.promptUser}</span>
-            <input
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              type="email"
-              placeholder={t.contact.emailPlaceholder}
-              aria-label="Email address"
-              className="min-w-0 flex-1 bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="inline-flex items-center gap-1 rounded-full border border-signal/40 bg-signal-soft px-4 py-1.5 text-[11px] tracking-[0.2em] text-signal uppercase transition-all hover:bg-signal hover:text-primary-foreground"
+          <div className="mx-auto mt-10 grid max-w-3xl gap-4 text-left sm:grid-cols-2">
+            <a
+              href={`mailto:${t.contact.emailAddress}`}
+              className="glass-panel group flex items-center gap-4 rounded-2xl px-5 py-5 transition-colors hover:border-signal/50 sm:px-7"
             >
-              {t.contact.send}
-              <ChevronRight className="size-3.5" />
-            </button>
-          </form>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-signal/30 bg-signal-soft text-signal transition-shadow group-hover:shadow-[0_0_20px_-4px_var(--signal)]">
+                <Mail className="size-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
+                  {t.contact.emailLabel}
+                </span>
+                <span className="mt-1 block break-all font-mono text-sm text-foreground">
+                  {t.contact.emailAddress}
+                </span>
+              </span>
+            </a>
+
+            <a
+              href="https://wa.me/261386423449"
+              target="_blank"
+              rel="noreferrer"
+              className="glass-panel group flex items-center gap-4 rounded-2xl px-5 py-5 transition-colors hover:border-signal/50 sm:px-7"
+            >
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-signal/30 bg-signal-soft text-signal transition-shadow group-hover:shadow-[0_0_20px_-4px_var(--signal)]">
+                <MessageCircle className="size-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
+                  {t.contact.whatsappLabel}
+                </span>
+                <span className="mt-1 block font-mono text-sm text-foreground">
+                  {t.contact.whatsappNumber}
+                </span>
+              </span>
+            </a>
+          </div>
 
           <p className="mt-4 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
             {t.contact.note}
@@ -70,21 +67,6 @@ export function Contact() {
           <p className="font-display text-sm font-bold tracking-[0.2em] neon-text">
             AURA<span className="text-foreground">++</span>
           </p>
-
-          <div className="flex items-center gap-6">
-            {SOCIALS.map(({ icon: Icon, path, href }) => (
-              <a
-                key={path}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-muted-foreground transition-colors hover:text-signal"
-              >
-                <Icon className="size-3.5" />
-                {path}
-              </a>
-            ))}
-          </div>
 
           <p className="font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
             {t.contact.footerNote}

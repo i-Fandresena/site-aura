@@ -17,7 +17,6 @@ CC0, three.js examples), is the one 3D asset that isn't a user upload.
 | `magic_book_set.glb`                      | 05 · Le Codex ("the grimoire of algorithms") | evildeer             | https://sketchfab.com/3d-models/magic-book-set-ee1747b4d426446ba5f14bcf2aec8400                      |
 | `cyberpunk_city_-_1.glb`                  | 06 · Mission Control, heavily desaturated    | born2012             | https://sketchfab.com/3d-models/cyberpunk-city-1-14d2eaa145ee42938e004115871adf6c                    |
 | `city_at_night.glb`                       | 08 · L'Avant-Poste (Outpost)                 | Katydid              | https://sketchfab.com/3d-models/city-at-night-45b227092fbe42edad4162d5eff5dc65                       |
-| `team-landmark.jpg`                       | 07 · Le Noyau (the operators' own home base) | StockCake / AI image | https://stockcake.com/i/neon-cyberpunk-city_4386067_1932711                                          |
 
 Hero (Le Quai) and Contact (Le Signal) intentionally carry no landmark model —
 AURA-1 stands alone at the dock, and the journey's end is deliberately bare,
@@ -25,18 +24,16 @@ AURA-1 stands alone at the dock, and the journey's end is deliberately bare,
 otherwise unadorned too, so the project cards stay the visual focus.
 
 > `city_at_night.glb` is licensed **CC-BY-NC-4.0** (non-commercial), not
-> CC-BY — confirmed acceptable because AURA++ is a non-commercial ENI student
-> portfolio site. If the site's use ever becomes commercial, this asset needs
-> to come out or be re-licensed.
+> CC-BY. Its use is restricted to non-commercial purposes. If the site's use
+> becomes commercial, remove this asset or obtain a commercial license.
 
 > `agatsuma_zenitsu.glb` is a fan model of a copyrighted anime character. It
 > is temporarily used in the hero section as a design inspiration placeholder
 > while the team mascot is being prepared. Replace `team-mascot.glb` with the
 > final mascot model before launch.
 
-> `city_for_my_game.glb` was removed from the active scene and archived under
-> `assets-archive/3d-not-used/`. It was replaced by `team-landmark.jpg` (229 KB),
-> a royalty-free low-poly 3D render from StockCake, to eliminate the 88 MB download.
+> `city_for_my_game.glb` was removed from the active scene to eliminate the
+> 88 MB download. No replacement image is currently used in the team scene.
 
 ## Not used, and why
 

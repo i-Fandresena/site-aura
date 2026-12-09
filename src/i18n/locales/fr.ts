@@ -2,9 +2,9 @@ import type { Dictionary } from "./en";
 
 export const fr: Dictionary = {
   meta: {
-    title: "AURA++ — Collectif dev d'élite de l'ENI Fianarantsoa",
+    title: "AURA++ — Ingénieurs informatiques expérimentés",
     description:
-      "AURA++ est un collectif de 7 membres, étudiants en informatique et ingénieurs en activité de l'ENI Fianarantsoa, qui conçoit des systèmes web, mobiles et d'IA appliquée.",
+      "AURA++ réunit des ingénieurs informatiques expérimentés à Madagascar pour concevoir des systèmes web, mobiles et d'IA appliquée.",
   },
 
   nav: {
@@ -15,12 +15,12 @@ export const fr: Dictionary = {
     projects: "La Forge",
     technology: "Le Codex",
     process: "Mission Control",
-    team: "Le Noyau",
+    team: "Équipe",
     timeline: "L'Avant-Poste",
     contact: "Le Signal",
-    systemOnline: "Système en ligne — Campus ENI",
-    dayJourney: "☀ Traversée de jour — Campus ENI",
-    nightJourney: "☾ Traversée de nuit — Campus ENI",
+    systemOnline: "Systèmes AURA++ en ligne",
+    dayJourney: "☀ Traversée de jour — Madagascar",
+    nightJourney: "☾ Traversée de nuit — Madagascar",
   },
 
   theme: {
@@ -35,15 +35,15 @@ export const fr: Dictionary = {
   },
 
   hero: {
-    eyebrow: "ENI Fianarantsoa — Madagascar",
+    eyebrow: "Ingénierie informatique — Madagascar",
     guideIntro: "AURA-1 en ligne. Prêt à embarquer ?",
-    titlePre: "Construire le prochain",
-    titleHighlight: "cœur",
-    titlePost: "du génie logiciel",
+    titlePre: "Concevoir des systèmes",
+    titleHighlight: "fiables",
+    titlePost: "pour le monde réel",
     subtitle:
-      "Un collectif d'élite de 7 membres, à l'ENI Fianarantsoa, réunissant étudiants en informatique et développeurs en activité.",
-    ctaPrimary: "Embarquer sur l'Odyssée",
-    ctaSecondary: "Rejoindre le Signal",
+      "Une équipe d'ingénieurs informatiques expérimentés qui conçoit des solutions web, mobiles et d'IA appliquée.",
+    ctaPrimary: "Découvrir notre approche",
+    ctaSecondary: "Contacter AURA++",
     scroll: "Défiler",
   },
 
@@ -51,7 +51,7 @@ export const fr: Dictionary = {
     index: "00",
     label: "L'OBSERVATOIRE",
     heading: "Nous construisons comme si la mission en dépendait.",
-    body: "AURA++ existe pour prouver qu'une petite équipe soudée, basée à Madagascar, peut livrer des logiciels avec la même rigueur que n'importe quelle organisation d'ingénierie internationale — sans raccourcis, sans excuses, juste une exécution disciplinée.",
+    body: "AURA++ réunit des ingénieurs expérimentés à Madagascar pour livrer des logiciels avec la rigueur d'une équipe d'ingénierie internationale — sans raccourcis, sans excuses, avec une exécution disciplinée.",
     pillars: [
       {
         title: "Discipline",
@@ -71,13 +71,13 @@ export const fr: Dictionary = {
   universe: {
     index: "01",
     label: "LE MONDE-BERCEAU",
-    heading: "Un cœur unique, sept signaux en orbite.",
-    body: "AURA++ fonctionne comme un système unique et persistant — chaque membre est un nœud qui nourrit le même cœur, des travaux de campus aux déploiements en production.",
+    heading: "Des ingénieurs expérimentés. Des systèmes connectés.",
+    body: "AURA++ conçoit, déploie et maintient des systèmes de production pour le web, le mobile et l'IA appliquée.",
     metrics: [
-      { value: "07", label: "Opérateurs Core" },
-      { value: "ENI", label: "Origine (Fianarantsoa)" },
-      { value: "100%", label: "Info & Génie Logiciel" },
-      { value: "FULLSTACK", label: "DevOps & IA Prêts" },
+      { value: "EXPERT", label: "Ingénierie" },
+      { value: "MG", label: "Basés à Madagascar" },
+      { value: "WEB + IA", label: "Domaines produits" },
+      { value: "FULLSTACK", label: "Conception & exploitation" },
     ],
   },
 
@@ -93,7 +93,7 @@ export const fr: Dictionary = {
       },
       {
         title: "Revue Café",
-        copy: "Une revue de code qui se fait autour d'un café, à voix haute, pour que les opérateurs juniors entendent le raisonnement, pas juste le verdict.",
+        copy: "Une revue de code autour d'un café, où l'on partage le raisonnement derrière chaque décision technique.",
       },
       {
         title: "Semaine Hors-Stack",
@@ -123,7 +123,7 @@ export const fr: Dictionary = {
         id: "PRJ_003",
         name: "Helix Studio",
         category: "Plateforme web",
-        copy: "Environnement de développement collaboratif où les escouades étudiantes travaillent en binôme sur des dépôts partagés.",
+        copy: "Environnement collaboratif d'ingénierie pour développer et maintenir des dépôts partagés.",
       },
       {
         id: "PRJ_004",
@@ -163,7 +163,7 @@ export const fr: Dictionary = {
     index: "05",
     label: "MISSION CONTROL",
     heading: "Livrer chaque semaine, relire chaque jour, ne jamais deviner.",
-    body: "Pas d'héroïsme de dernière minute, pas de nuit blanche avant une démo. Juste un rythme que tout le collectif peut tenir — de la première pull request d'un étudiant de première année à un hotfix en production.",
+    body: "Pas d'héroïsme de dernière minute ni de nuit blanche avant une démo. Une méthode disciplinée, du cadrage du projet jusqu'au support en production.",
     steps: [
       {
         title: "Cadrage",
@@ -171,7 +171,7 @@ export const fr: Dictionary = {
       },
       {
         title: "Construction",
-        copy: "Les opérateurs binôment à travers les tiers : les étudiants apprennent la base de code, les ingénieurs en activité la maintiennent au niveau production.",
+        copy: "Les ingénieurs expérimentés collaborent entre spécialités et maintiennent chaque système au niveau production.",
       },
       {
         title: "Revue",
@@ -186,73 +186,37 @@ export const fr: Dictionary = {
 
   team: {
     index: "06",
-    label: "LE NOYAU",
-    heading: "Un seul escadron. Trois tiers opérationnels.",
-    body: "Sept opérateurs, répartis en tiers, affectés selon les missions, et évalués sur ce qui est livré.",
-    tiers: [
-      {
-        id: "T-01",
-        title: "Cœur Académique",
-        role: "Étudiants Master & Info à l'ENI",
-        copy: "Étudiants de l'ENI qui maîtrisent le génie logiciel, les algorithmes et les bases de données.",
-        status: "Recrutement ouvert",
-        stack: ["C++", "Java", "SQL"],
-        stat: "04",
-        statLabel: "Étudiants",
-      },
-      {
-        id: "T-02",
-        title: "Opérateurs Industrie",
-        role: "Ingénieurs en activité & DevOps",
-        copy: "Développeurs et ingénieurs DevOps en activité, qui livrent du code niveau production au quotidien.",
-        status: "En mission",
-        stack: ["Node", "Docker", "Cloud"],
-        stat: "03",
-        statLabel: "Opérateurs",
-      },
-      {
-        id: "T-03",
-        title: "AURA++ Labs",
-        role: "Équipe d'intervention transverse",
-        copy: "Escouade agile pour plateformes web, applications mobiles et IA appliquée.",
-        status: "Déploiement",
-        stack: ["React", "Flutter", "PyTorch"],
-        stat: "07",
-        statLabel: "Escouade Core",
-      },
-    ],
-    stats: [
-      { value: "07", label: "Ingénieurs" },
-      { value: "ENI", label: "Fianarantsoa" },
-      { value: "12", label: "Versions livrées" },
-      { value: "24/7", label: "Esprit disponibilité" },
-    ],
+    label: "ÉQUIPE – AURA",
+    heading: "Ingénieurs informatiques expérimentés.",
+    body: "Une équipe basée à Madagascar qui conçoit et maintient des logiciels fiables.",
+    role: "Ingénieur en informatique expérimenté",
+    profileLink: "Voir le profil",
   },
 
   timeline: {
     index: "07",
     label: "L'AVANT-POSTE",
-    heading: "De la salle de classe à la production.",
+    heading: "L'ingénierie logicielle en production.",
     milestones: [
       {
         date: "2024",
-        title: "Fondation à l'ENI Fianarantsoa",
-        copy: "Quatre étudiants, un dépôt partagé, et une règle : tout ce qu'on livre doit vraiment tourner.",
+        title: "AURA++ prend forme",
+        copy: "Une équipe basée à Madagascar se donne pour mission de créer des systèmes logiciels fiables et utiles.",
       },
       {
         date: "2025",
         title: "Premier déploiement en production",
-        copy: "Nexus Grid passe en ligne — le premier système du collectif à tourner hors d'une salle de classe.",
+        copy: "Nexus Grid entre en service, marquant une étape dans le développement des solutions AURA++.",
       },
       {
         date: "2025",
-        title: "L'équipe atteint 7 opérateurs",
-        copy: "Des ingénieurs en activité rejoignent le cœur académique, formant la structure à trois tiers qui fait tourner AURA++ aujourd'hui.",
+        title: "Des ingénieurs expérimentés rejoignent AURA++",
+        copy: "Des spécialistes du logiciel et de l'infrastructure apportent leur expérience aux projets AURA++.",
       },
       {
         date: "2026",
         title: "Lancement d'AURA++ Labs",
-        copy: "Un pôle transverse dédié à l'IA appliquée et au mobile — l'unité la plus rapide du collectif.",
+        copy: "Un pôle dédié à l'IA appliquée et au mobile élargit les capacités d'ingénierie d'AURA++.",
       },
     ],
   },
@@ -260,14 +224,13 @@ export const fr: Dictionary = {
   contact: {
     index: "08",
     label: "LE SIGNAL",
-    heading: "Prêt à accélérer vos projets avec",
-    channelOpen: "Canal ouvert",
-    promptUser: "aura@eni-campus:~$",
-    emailPlaceholder: "entrez_votre_email",
-    send: "Envoyer",
-    note: "Transmission chiffrée — zéro spam",
-    toastInvalid: "ADRESSE_INVALIDE — transmission annulée",
-    toastSuccess: "REQUÊTE TRANSMISE — le collectif répondra sous peu",
-    footerNote: "© 2026 — Tous les systèmes sont nominaux",
+    heading: "Joindre le responsable AURA++",
+    channelOpen: "Contact direct",
+    emailLabel: "E-mail",
+    emailAddress: "aura30072026@gmail.com",
+    whatsappLabel: "Contact (WhatsApp)",
+    whatsappNumber: "+261 38 64 234 49",
+    note: "Joignez directement le responsable par e-mail ou WhatsApp.",
+    footerNote: "© 2026 — Ingénieurs informatiques expérimentés | Madagascar",
   },
 };

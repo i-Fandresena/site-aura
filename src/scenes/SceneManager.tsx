@@ -195,17 +195,6 @@ function SceneContent({
       {/* ── 7 · LE NOYAU — the operators' own home base ──────────────────── */}
       <SceneGroup sceneIndex={7} position={SCENE_ANCHORS.team} falloff={1.5}>
         <pointLight position={[2, 2, 3]} intensity={10} distance={14} color={signal} />
-        <LazyLandmark sceneIndex={7} margin={4}>
-          <ImageLandmark
-            url="/3D/team-landmark.jpg"
-            sceneIndex={7}
-            position={[0.2, -1.4, -3.5]}
-            targetWidth={12}
-            maxOpacity={isDark ? 0.9 : 1}
-            falloff={1.5}
-            spinSpeed={0.002}
-          />
-        </LazyLandmark>
       </SceneGroup>
 
       {/* ── 8 · L'AVANT-POSTE — a skyline of milestones, lit at night ───── */}

@@ -8,7 +8,11 @@ function getSceneStops() {
   const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
   if (scenes.length !== SCENE_COUNT) return [];
 
-  const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+  const header = document.querySelector("header");
+  const headerHeight =
+    header?.getAttribute("data-floating-nav") === "true"
+      ? 0
+      : (header?.getBoundingClientRect().height ?? 0);
   const stops = scenes.map((section) =>
     Math.max(0, section.getBoundingClientRect().top + window.scrollY - headerHeight),
   );

@@ -3,7 +3,6 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import type { Group } from "three";
 import { CameraRig } from "@/components/3d/CameraRig";
 import { SceneEnvironment } from "@/components/3d/SceneEnvironment";
-import { Avatar } from "@/components/3d/Avatar";
 import { LittlePlanet } from "@/components/3d/LittlePlanet";
 import { AlienSkybox } from "@/components/3d/AlienSkybox";
 import { WorldProp } from "@/components/3d/WorldProp";
@@ -14,7 +13,6 @@ import { useLazyMount } from "@/hooks/useLazyMount";
 import { useAuraTheme } from "@/hooks/useAuraTheme";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useLowPowerDevice } from "@/hooks/useLowPowerDevice";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 const SIGNAL_LIGHT = "#C46A4B";
 const SIGNAL_DARK = "#E99A78";
@@ -72,38 +70,23 @@ function SceneContent({
   isDark,
   reducedMotion,
   lowPower,
-  isMobile,
 }: {
   isDark: boolean;
   reducedMotion: boolean;
   lowPower: boolean;
-  isMobile: boolean;
 }) {
   const signal = isDark ? SIGNAL_DARK : SIGNAL_LIGHT;
   const background = isDark ? BACKGROUND_DARK : BACKGROUND_LIGHT;
-
-  const heroAvatarPosition: [number, number, number] = isMobile ? [1.6, -1.15, 0] : [2.45, -1.15, 0];
 
   return (
     <>
       <SceneEnvironment signal={signal} cyan={SAGE} backgroundHex={background} isDark={isDark} />
       <CameraRig reducedMotion={reducedMotion} />
 
-      {/* ── 0 · LE QUAI — AURA-1 alone, no procedural set-dressing ──────── */}
+      {/* ── 0 · INTRO — clear space for the studio's message ────────────── */}
       <SceneGroup sceneIndex={0} position={SCENE_ANCHORS.hero}>
         <pointLight position={[3.2, 2, 2.5]} intensity={9} distance={12} color={signal} />
         <pointLight position={[0.2, 0.5, 1.5]} intensity={5} distance={10} color={SAGE} />
-        <LazyLandmark sceneIndex={0} margin={0.5}>
-          <Avatar
-            url="/assets/aura/3d/robot-expressive.glb"
-            color={signal}
-            isDark={isDark}
-            reducedMotion={reducedMotion}
-            position={heroAvatarPosition}
-            targetHeight={2.5}
-            baseRotation={[0, -0.28, 0]}
-          />
-        </LazyLandmark>
       </SceneGroup>
 
       {/* ── 1 · L'OBSERVATOIRE — an alien horizon, filling the view ─────── */}
@@ -150,10 +133,33 @@ function SceneContent({
         </LazyLandmark>
       </SceneGroup>
 
-      {/* ── 4 · LA FORGE — atmosphere only; the project cards carry it ──── */}
-      <SceneGroup sceneIndex={4} position={SCENE_ANCHORS.projects}>
+      {/* ── 4 · PROJECTS — real models set the scene for the examples ────── */}
+      <SceneGroup sceneIndex={4} position={SCENE_ANCHORS.projects} falloff={1.5}>
         <pointLight position={[0, 2, 3]} intensity={9} distance={14} color={signal} />
         <pointLight position={[0, -1, 2]} intensity={5} distance={10} color={SAGE} />
+        <LazyLandmark sceneIndex={4} margin={1}>
+          <WorldProp
+            url="/3D/magic_book_set.glb"
+            sceneIndex={4}
+            position={[-3.2, -1.4, -3.6]}
+            targetWidth={4.2}
+            maxOpacity={0.82}
+            envMapIntensity={isDark ? 0.85 : 0.35}
+            falloff={1.5}
+            spinSpeed={0.0015}
+          />
+          <WorldProp
+            url="/3D/cyberpunk_city_-_1.glb"
+            sceneIndex={4}
+            position={[3.5, -2.4, -7]}
+            targetWidth={10}
+            desaturate={0.6}
+            maxOpacity={isDark ? 0.62 : 0.48}
+            envMapIntensity={isDark ? 0.75 : 0.3}
+            falloff={1.5}
+            spinSpeed={0.0005}
+          />
+        </LazyLandmark>
       </SceneGroup>
 
       {/* ── 5 · LE CODEX — the collective's grimoire, close and legible ─── */}
@@ -190,20 +196,58 @@ function SceneContent({
         </LazyLandmark>
       </SceneGroup>
 
-      {/* ── 7 · LE NOYAU — the operators' own home base ──────────────────── */}
+      {/* ── 7 · TEAM — the sanctuary island returns as a shared base ────── */}
       <SceneGroup sceneIndex={7} position={SCENE_ANCHORS.team} falloff={1.5}>
         <pointLight position={[2, 2, 3]} intensity={10} distance={14} color={signal} />
+        <LazyLandmark sceneIndex={7} margin={1}>
+          <WorldProp
+            url="/3D/ibizone_basic_setup_vers.02.glb"
+            sceneIndex={7}
+            position={[1.4, -2.7, -6]}
+            targetWidth={11}
+            desaturate={0.35}
+            maxOpacity={isDark ? 0.58 : 0.42}
+            envMapIntensity={isDark ? 0.6 : 0.26}
+            falloff={1.5}
+            spinSpeed={0.0006}
+          />
+        </LazyLandmark>
       </SceneGroup>
 
-      {/* ── 8 · THE NEXT STEP — a pause before the final contact ────────── */}
+      {/* ── 8 · THE NEXT STEP — the planet marks the way forward ────────── */}
       <SceneGroup sceneIndex={8} position={SCENE_ANCHORS.timeline} falloff={1.5}>
         <pointLight position={[0, 1.5, 2]} intensity={7} distance={12} color={signal} />
         <pointLight position={[-2, -1, 1]} intensity={4} distance={10} color={SAGE} />
+        <LazyLandmark sceneIndex={8} margin={1}>
+          <WorldProp
+            url="/3D/little_planet_earth.glb"
+            sceneIndex={8}
+            position={[0.8, -0.7, -3.5]}
+            targetWidth={4.1}
+            maxOpacity={0.82}
+            envMapIntensity={isDark ? 0.7 : 0.28}
+            falloff={1.5}
+            spinSpeed={0.0015}
+          />
+        </LazyLandmark>
       </SceneGroup>
 
-      {/* ── 9 · LE SIGNAL — journey's end, a pure transmission ─────────── */}
+      {/* ── 9 · CONTACT — the grimoire closes the journey ───────────────── */}
       <SceneGroup sceneIndex={9} position={SCENE_ANCHORS.contact}>
         <pointLight position={[0, 1, 3]} intensity={9} distance={12} color={signal} />
+        <LazyLandmark sceneIndex={9} margin={0.5}>
+          <WorldProp
+            url="/3D/magic_book_set.glb"
+            sceneIndex={9}
+            position={[3.1, -1.6, -4.5]}
+            targetWidth={4.4}
+            desaturate={0.25}
+            maxOpacity={isDark ? 0.5 : 0.36}
+            envMapIntensity={isDark ? 0.75 : 0.28}
+            falloff={1.4}
+            spinSpeed={0.0008}
+          />
+        </LazyLandmark>
       </SceneGroup>
 
       <PostFX enabled={!lowPower} isDark={isDark} />
@@ -219,7 +263,6 @@ export function SceneManager() {
   const isDark = useAuraTheme();
   const reducedMotion = useReducedMotion();
   const lowPower = useLowPowerDevice();
-  const isMobile = useIsMobile();
 
   return (
     <Canvas
@@ -231,7 +274,6 @@ export function SceneManager() {
         isDark={isDark}
         reducedMotion={reducedMotion}
         lowPower={lowPower}
-        isMobile={isMobile}
       />
     </Canvas>
   );

@@ -11,7 +11,7 @@ export function Hero() {
       ref={sectionRef}
       id="top"
       data-scene="hero"
-      className="relative isolate flex min-h-[calc(100svh-76px)] items-center overflow-hidden px-5 py-14 lg:px-10 lg:py-20"
+      className="relative isolate flex min-h-[100svh] items-center overflow-hidden px-5 py-14 lg:px-10 lg:py-20"
     >
       <div className="pointer-events-none absolute -right-16 top-10 -z-10 size-72 rounded-full bg-signal/10 blur-3xl sm:size-[28rem]" />
       <div className="pointer-events-none absolute right-[18%] top-1/2 -z-10 hidden size-[31rem] -translate-y-1/2 rounded-full border border-signal/15 lg:block" />

@@ -39,14 +39,25 @@ export function WorldProp({
   envMapIntensity?: number;
 }) {
   const { scene } = useGLTF(url);
+  const model = useMemo(() => {
+    const instance = scene.clone(true);
+    instance.traverse((child) => {
+      if (child instanceof Mesh) {
+        child.material = Array.isArray(child.material)
+          ? child.material.map((material) => material.clone())
+          : child.material.clone();
+      }
+    });
+    return instance;
+  }, [scene]);
   const group = useRef<Group>(null);
-  const fit = useModelFit(scene, targetWidth, "width");
+  const fit = useModelFit(model, targetWidth, "width");
 
   const materials = useMemo(() => {
-    if (desaturate > 0) desaturateObject(scene, desaturate);
+    if (desaturate > 0) desaturateObject(model, desaturate);
 
     const found: MeshStandardMaterial[] = [];
-    scene.traverse((child) => {
+    model.traverse((child) => {
       if (child instanceof Mesh) {
         const mats = Array.isArray(child.material) ? child.material : [child.material];
         for (const m of mats) {
@@ -60,8 +71,8 @@ export function WorldProp({
       }
     });
     return found;
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- desaturateObject mutates `scene` once; re-running per render would re-mute an already-muted material.
-  }, [scene]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- desaturateObject mutates this cloned model once.
+  }, [model]);
 
   useEffect(() => {
     return () => {
@@ -83,7 +94,7 @@ export function WorldProp({
   return (
     <group ref={group} position={[position[0], position[1] + fit.groundOffset, position[2]]}>
       <group scale={fit.scale}>
-        <primitive object={scene} />
+        <primitive object={model} />
       </group>
     </group>
   );

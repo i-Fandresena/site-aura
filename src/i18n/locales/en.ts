@@ -51,7 +51,7 @@ export const en = {
     locationLabel: "Based in",
   },
   technology: {
-    index: "01",
+    index: "04",
     label: "Services",
     heading: "Everything your next digital step needs.",
     body:
@@ -84,7 +84,7 @@ export const en = {
     ],
   },
   projects: {
-    index: "02",
+    index: "03",
     label: "What we can build",
     heading: "Digital solutions shaped around your business.",
     note:
@@ -112,7 +112,7 @@ export const en = {
     ],
   },
   process: {
-    index: "03",
+    index: "05",
     label: "Our approach",
     heading: "A clear path from the first idea to launch.",
     body:
@@ -137,7 +137,7 @@ export const en = {
     ],
   },
   team: {
-    index: "04",
+    index: "06",
     label: "Team · AURA",
     heading: "Experienced engineers, working alongside you.",
     body:
@@ -146,7 +146,7 @@ export const en = {
     profileLink: "View portfolio",
   },
   contact: {
-    index: "05",
+    index: "08",
     label: "Get in touch",
     heading: "Let’s talk about your next digital project.",
     channelOpen: "Direct contact",
@@ -158,7 +158,7 @@ export const en = {
     footerNote: "© 2026 · Digital services by AURA · Madagascar",
   },
   vision: {
-    index: "06",
+    index: "00",
     label: "Principles",
     heading: "Digital work with a clear purpose.",
     body: "We focus on the people using the product and the goals it needs to serve.",
@@ -169,7 +169,7 @@ export const en = {
     ],
   },
   universe: {
-    index: "07",
+    index: "01",
     label: "Capabilities",
     heading: "Connected thinking from idea to delivery.",
     body: "A team bringing strategy, design and engineering together.",
@@ -181,17 +181,26 @@ export const en = {
     ],
   },
   sanctuary: {
-    index: "08",
-    label: "How we work",
-    heading: "Thoughtful collaboration at every step.",
-    body: "We make space for discussion, review and practical improvement.",
-    rituals: [] as Array<{ title: string; copy: string }>,
+    index: "02",
+    label: "Our workshop",
+    heading: "Good work grows from a good partnership.",
+    body: "We keep communication clear, decisions shared and the quality bar high throughout the project.",
+    rituals: [
+      { title: "Open dialogue", copy: "Regular conversations keep priorities visible and feedback useful." },
+      { title: "Careful delivery", copy: "Experienced engineers review the details behind each release." },
+      { title: "Room to evolve", copy: "The work can adapt as your needs and digital products grow." },
+    ],
   },
   timeline: {
-    index: "09",
+    index: "07",
     label: "Milestones",
-    heading: "Our work, as it takes shape.",
-    milestones: [] as Array<{ date: string; title: string; copy: string }>,
+    heading: "A clear path from a first conversation to a useful product.",
+    milestones: [
+      { date: "01", title: "Clarify the need", copy: "We discuss the context, the people involved and the result you want." },
+      { date: "02", title: "Agree on a direction", copy: "We outline a practical approach, scope and sequence of work." },
+      { date: "03", title: "Make it real", copy: "Design and engineering turn the agreed direction into a working solution." },
+      { date: "04", title: "Keep improving", copy: "We help with launch, support and the next useful changes." },
+    ],
   },
 };
 

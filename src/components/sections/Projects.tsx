@@ -2,28 +2,30 @@ import { ArrowUpRight, LayoutTemplate, Smartphone, Workflow } from "lucide-react
 import type { LucideIcon } from "lucide-react";
 import { SectionLabel } from "@/components/aura/primitives";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const ICONS: LucideIcon[] = [LayoutTemplate, Smartphone, Workflow];
 
 export function Projects() {
   const { t } = useLanguage();
+  const sectionRef = useScrollReveal<HTMLElement>();
 
   return (
-    <section id="projects" className="scroll-mt-24 px-5 py-24 sm:py-28 lg:px-10">
-      <div className="mx-auto max-w-[1320px]">
-        <SectionLabel index={t.projects.index} title={t.projects.label} />
+    <section ref={sectionRef} id="projects" data-scene="projects" className="relative flex min-h-[100svh] scroll-mt-24 items-center px-5 py-20 sm:py-24 lg:px-10">
+      <div className="pointer-events-auto mx-auto w-full max-w-[1320px]">
+        <div data-reveal="scroll"><SectionLabel index={t.projects.index} title={t.projects.label} /></div>
         <div className="mt-7 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 className="max-w-2xl text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-5xl">
+          <h2 data-reveal="scroll" className="max-w-2xl text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-5xl">
             {t.projects.heading}
           </h2>
-          <p className="max-w-md text-sm leading-6 text-muted-foreground">{t.projects.note}</p>
+          <p data-reveal="scroll" className="max-w-md rounded-xl bg-background/75 p-2 text-sm leading-6 text-muted-foreground backdrop-blur-sm">{t.projects.note}</p>
         </div>
 
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {t.projects.items.map((project, i) => {
             const Icon = ICONS[i % ICONS.length]!;
             return (
-              <article key={project.id} className="group rounded-3xl border border-hairline bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5 sm:p-5">
+              <article key={project.id} data-reveal="scroll" className="group rounded-3xl border border-hairline bg-card/85 p-4 shadow-lg shadow-primary/5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-card/95 hover:shadow-xl sm:p-5">
                 <div className={`relative flex h-56 items-center justify-center overflow-hidden rounded-2xl ${i === 0 ? "bg-signal-soft" : i === 1 ? "bg-cyan-soft" : "bg-surface"}`}>
                   <div className="absolute inset-5 rounded-xl border border-foreground/10" />
                   <div className="absolute left-8 top-8 flex gap-1.5">

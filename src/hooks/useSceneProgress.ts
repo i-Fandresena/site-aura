@@ -38,6 +38,24 @@ export function setSceneProgress(rawProgress: number) {
   listeners.forEach((listener) => listener());
 }
 
+/** Maps the real document positions of the ten scene sections to the camera path. */
+export function setSceneProgressAtScroll(scrollY: number, sceneStops: number[]) {
+  if (sceneStops.length !== SCENE_COUNT || SCENE_COUNT < 2) {
+    const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    setSceneProgress(scrollY / maxScroll);
+    return;
+  }
+
+  const y = Math.max(0, scrollY);
+  let scene = 0;
+  while (scene < SCENE_COUNT - 2 && y >= sceneStops[scene + 1]!) scene += 1;
+
+  const start = sceneStops[scene]!;
+  const end = Math.max(sceneStops[scene + 1]!, start + 1);
+  const blend = Math.min(Math.max((y - start) / (end - start), 0), 1);
+  setSceneProgress((scene + blend) / (SCENE_COUNT - 1));
+}
+
 export function getSceneProgressSnapshot(): ProgressState {
   return state;
 }

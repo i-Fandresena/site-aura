@@ -1,6 +1,24 @@
 import { useEffect, useRef, type RefObject } from "react";
 import Lenis from "lenis";
-import { setSceneProgress } from "./useSceneProgress";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCENE_COUNT } from "@/config/scenes";
+import { setSceneProgressAtScroll } from "./useSceneProgress";
+
+function getSceneStops() {
+  const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
+  if (scenes.length !== SCENE_COUNT) return [];
+
+  const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+  const stops = scenes.map((section) =>
+    Math.max(0, section.getBoundingClientRect().top + window.scrollY - headerHeight),
+  );
+  stops[0] = 0;
+  stops[SCENE_COUNT - 1] = Math.max(
+    stops[SCENE_COUNT - 1] ?? 0,
+    document.documentElement.scrollHeight - window.innerHeight,
+  );
+  return stops;
+}
 
 /**
  * Drives Lenis smooth-scroll and feeds the normalized scroll fraction into
@@ -15,7 +33,8 @@ export function useSmoothScroll() {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.1 });
     lenisRef.current = lenis;
 
-    lenis.on("scroll", (instance) => setSceneProgress(instance.progress));
+    lenis.on("scroll", (instance) => setSceneProgressAtScroll(instance.scroll, getSceneStops()));
+    lenis.on("scroll", ScrollTrigger.update);
 
     let rafId: number;
     const raf = (time: number) => {

@@ -2,22 +2,25 @@ import { Mail, MessageCircle } from "lucide-react";
 import { SectionLabel, StatusTag } from "@/components/aura/primitives";
 import { AuraLogo } from "@/components/aura/AuraLogo";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export function Contact() {
   const { t } = useLanguage();
+  const sectionRef = useScrollReveal<HTMLElement>();
 
   return (
     <footer
       id="contact"
       data-scene="contact"
-      className="scroll-mt-24 overflow-hidden bg-primary px-5 py-20 text-primary-foreground sm:py-24 lg:px-10"
+      ref={sectionRef}
+      className="relative flex min-h-[100svh] scroll-mt-24 items-center overflow-hidden bg-primary px-5 py-20 text-primary-foreground sm:py-24 lg:px-10"
     >
-      <div className="relative z-10 mx-auto w-full max-w-[1320px]">
-        <div className="text-primary-foreground [&_span]:text-primary-foreground/65 [&_span.text-signal]:text-signal">
+      <div className="pointer-events-auto relative z-10 mx-auto w-full max-w-[1320px]">
+        <div data-reveal="scroll" className="text-primary-foreground [&_span]:text-primary-foreground/65 [&_span.text-signal]:text-signal">
           <SectionLabel index={t.contact.index} title={t.contact.label} />
         </div>
 
-        <div className="mt-8 rounded-[2rem] border border-white/10 bg-white/[0.04] px-5 py-12 text-center sm:px-10 sm:py-16">
+        <div data-reveal="scroll" className="mt-8 rounded-[2rem] border border-white/10 bg-white/[0.04] px-5 py-12 text-center sm:px-10 sm:py-16">
           <StatusTag label={t.contact.channelOpen} tone="signal" className="text-signal" />
           <h2 className="mx-auto mt-6 max-w-3xl text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-5xl">
             {t.contact.heading}

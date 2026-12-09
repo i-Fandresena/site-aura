@@ -7,7 +7,6 @@ import { Avatar } from "@/components/3d/Avatar";
 import { LittlePlanet } from "@/components/3d/LittlePlanet";
 import { AlienSkybox } from "@/components/3d/AlienSkybox";
 import { WorldProp } from "@/components/3d/WorldProp";
-import { ImageLandmark } from "@/components/3d/ImageLandmark";
 import { PostFX } from "@/components/3d/PostFX";
 import { SCENE_ANCHORS } from "@/config/scenes";
 import { computeSceneFocus } from "@/hooks/useSceneProgress";
@@ -17,12 +16,11 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useLowPowerDevice } from "@/hooks/useLowPowerDevice";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-const SIGNAL_LIGHT = "#0052FF";
-// Nebula violet — matches --signal's new oklch(0.66 0.24 292) in styles.css.
-const SIGNAL_DARK = "#9B68FF";
-const CYAN = "#00F0FF";
-const BACKGROUND_LIGHT = "#f8f9fa";
-const BACKGROUND_DARK = "#0a0a0c";
+const SIGNAL_LIGHT = "#C46A4B";
+const SIGNAL_DARK = "#E99A78";
+const SAGE = "#79A491";
+const BACKGROUND_LIGHT = "#F7F6F0";
+const BACKGROUND_DARK = "#172723";
 
 /**
  * Positions children at a world's anchor and culls them once the scroll
@@ -84,28 +82,28 @@ function SceneContent({
   const signal = isDark ? SIGNAL_DARK : SIGNAL_LIGHT;
   const background = isDark ? BACKGROUND_DARK : BACKGROUND_LIGHT;
 
-  const heroImagePosition: [number, number, number] = isMobile ? [1.8, -0.5, 0] : [2.6, -0.6, 0];
-  const heroImageWidth = isMobile ? 2.8 : 3.5;
+  const heroAvatarPosition: [number, number, number] = isMobile ? [1.6, -1.15, 0] : [2.45, -1.15, 0];
 
   return (
     <>
-      <SceneEnvironment signal={signal} cyan={CYAN} backgroundHex={background} isDark={isDark} />
+      <SceneEnvironment signal={signal} cyan={SAGE} backgroundHex={background} isDark={isDark} />
       <CameraRig reducedMotion={reducedMotion} />
 
       {/* ── 0 · LE QUAI — AURA-1 alone, no procedural set-dressing ──────── */}
       <SceneGroup sceneIndex={0} position={SCENE_ANCHORS.hero}>
         <pointLight position={[3.2, 2, 2.5]} intensity={9} distance={12} color={signal} />
-        <pointLight position={[0.2, 0.5, 1.5]} intensity={5} distance={10} color={CYAN} />
-        <Suspense fallback={null}>
-          <ImageLandmark
-            url="/3D/mascot.png"
-            sceneIndex={0}
-            position={heroImagePosition}
-            targetWidth={heroImageWidth}
-            maxOpacity={0.95}
-            falloff={1.4}
+        <pointLight position={[0.2, 0.5, 1.5]} intensity={5} distance={10} color={SAGE} />
+        <LazyLandmark sceneIndex={0} margin={0.5}>
+          <Avatar
+            url="/assets/aura/3d/robot-expressive.glb"
+            color={signal}
+            isDark={isDark}
+            reducedMotion={reducedMotion}
+            position={heroAvatarPosition}
+            targetHeight={2.5}
+            baseRotation={[0, -0.28, 0]}
           />
-        </Suspense>
+        </LazyLandmark>
       </SceneGroup>
 
       {/* ── 1 · L'OBSERVATOIRE — an alien horizon, filling the view ─────── */}
@@ -137,7 +135,7 @@ function SceneContent({
 
       {/* ── 3 · LE SANCTUAIRE — the team's oasis, an island refuge ──────── */}
       <SceneGroup sceneIndex={3} position={SCENE_ANCHORS.sanctuary} falloff={1.5}>
-        <pointLight position={[0, 2, 2]} intensity={8} distance={14} color={CYAN} />
+        <pointLight position={[0, 2, 2]} intensity={8} distance={14} color={SAGE} />
         <LazyLandmark sceneIndex={3}>
           <WorldProp
             url="/3D/ibizone_basic_setup_vers.02.glb"
@@ -155,12 +153,12 @@ function SceneContent({
       {/* ── 4 · LA FORGE — atmosphere only; the project cards carry it ──── */}
       <SceneGroup sceneIndex={4} position={SCENE_ANCHORS.projects}>
         <pointLight position={[0, 2, 3]} intensity={9} distance={14} color={signal} />
-        <pointLight position={[0, -1, 2]} intensity={5} distance={10} color={CYAN} />
+        <pointLight position={[0, -1, 2]} intensity={5} distance={10} color={SAGE} />
       </SceneGroup>
 
       {/* ── 5 · LE CODEX — the collective's grimoire, close and legible ─── */}
       <SceneGroup sceneIndex={5} position={SCENE_ANCHORS.technology} falloff={1.5}>
-        <pointLight position={[0, 1.5, 2]} intensity={8} distance={12} color={CYAN} />
+        <pointLight position={[0, 1.5, 2]} intensity={8} distance={12} color={SAGE} />
         <LazyLandmark sceneIndex={5}>
           <WorldProp
             url="/3D/magic_book_set.glb"
@@ -177,7 +175,7 @@ function SceneContent({
 
       {/* ── 6 · MISSION CONTROL — the metropolis, front and center ──────── */}
       <SceneGroup sceneIndex={6} position={SCENE_ANCHORS.process} falloff={1.5}>
-        <pointLight position={[0, 1.5, 2]} intensity={7} distance={12} color={CYAN} />
+        <pointLight position={[0, 1.5, 2]} intensity={7} distance={12} color={SAGE} />
         <LazyLandmark sceneIndex={6}>
           <WorldProp
             url="/3D/cyberpunk_city_-_1.glb"
@@ -197,21 +195,10 @@ function SceneContent({
         <pointLight position={[2, 2, 3]} intensity={10} distance={14} color={signal} />
       </SceneGroup>
 
-      {/* ── 8 · L'AVANT-POSTE — a skyline of milestones, lit at night ───── */}
+      {/* ── 8 · THE NEXT STEP — a pause before the final contact ────────── */}
       <SceneGroup sceneIndex={8} position={SCENE_ANCHORS.timeline} falloff={1.5}>
         <pointLight position={[0, 1.5, 2]} intensity={7} distance={12} color={signal} />
-        <LazyLandmark sceneIndex={8}>
-          <WorldProp
-            url="/3D/city_at_night.glb"
-            sceneIndex={8}
-            position={[0.4, -2.8, -6.5]}
-            targetWidth={15}
-            desaturate={0.1}
-            maxOpacity={isDark ? 0.95 : 0.85}
-            envMapIntensity={isDark ? 0.9 : 0.35}
-            falloff={1.5}
-          />
-        </LazyLandmark>
+        <pointLight position={[-2, -1, 1]} intensity={4} distance={10} color={SAGE} />
       </SceneGroup>
 
       {/* ── 9 · LE SIGNAL — journey's end, a pure transmission ─────────── */}

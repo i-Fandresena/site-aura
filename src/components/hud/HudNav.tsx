@@ -6,8 +6,8 @@ import { ThemeToggle } from "@/components/aura/ThemeToggle";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const LINKS = [
-  { key: "technology", href: "#technology" },
   { key: "projects", href: "#projects" },
+  { key: "technology", href: "#technology" },
   { key: "process", href: "#process" },
   { key: "team", href: "#team" },
 ] as const;

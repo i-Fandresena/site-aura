@@ -1,5 +1,6 @@
-import { Suspense, useRef, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, type ReactNode } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { useGLTF } from "@react-three/drei";
 import type { Group } from "three";
 import { CameraRig } from "@/components/3d/CameraRig";
 import { SceneEnvironment } from "@/components/3d/SceneEnvironment";
@@ -64,6 +65,52 @@ function LazyLandmark({
   const mounted = useLazyMount(sceneIndex, margin);
   if (!mounted) return null;
   return <Suspense fallback={null}>{children}</Suspense>;
+}
+
+/** Every lazily mounted GLB, in the order the visitor meets them. */
+const PREFETCH_MODELS = [
+  "/3D/landscape_of_an_alien_planet_skybox.glb",
+  "/3D/little_planet_earth.glb",
+  "/3D/ibizone_basic_setup_vers.02.glb",
+  "/3D/magic_book_set.glb",
+  "/3D/cyberpunk_city_-_1.glb",
+];
+
+/**
+ * Warms the GLTF cache once the first screen is idle, one model at a time,
+ * so scrolling into a world rarely waits on the network. Skipped when the
+ * visitor asked to save data; LazyLandmark still mounts on approach either way.
+ */
+function useIdleModelPrefetch(enabled: boolean) {
+  useEffect(() => {
+    if (!enabled) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
+    if (connection?.saveData) return;
+
+    let cancelled = false;
+    let handle: number | undefined;
+    const idle = (cb: () => void) => {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(cb, { timeout: 4000 });
+      } else {
+        setTimeout(cb, 1200);
+      }
+    };
+
+    let i = 0;
+    const next = () => {
+      if (cancelled || i >= PREFETCH_MODELS.length) return;
+      useGLTF.preload(PREFETCH_MODELS[i++]!);
+      handle = window.setTimeout(() => idle(next), 900);
+    };
+    handle = window.setTimeout(() => idle(next), 2500);
+
+    return () => {
+      cancelled = true;
+      if (handle !== undefined) window.clearTimeout(handle);
+    };
+  }, [enabled]);
 }
 
 function SceneContent({
@@ -143,7 +190,7 @@ function SceneContent({
             sceneIndex={4}
             position={[-3.2, -1.4, -3.6]}
             targetWidth={4.2}
-            maxOpacity={0.82}
+            maxOpacity={0.95}
             envMapIntensity={isDark ? 0.85 : 0.35}
             falloff={1.5}
             spinSpeed={0.0015}
@@ -153,8 +200,8 @@ function SceneContent({
             sceneIndex={4}
             position={[3.5, -2.4, -7]}
             targetWidth={10}
-            desaturate={0.6}
-            maxOpacity={isDark ? 0.62 : 0.48}
+            desaturate={0.3}
+            maxOpacity={isDark ? 0.8 : 0.78}
             envMapIntensity={isDark ? 0.75 : 0.3}
             falloff={1.5}
             spinSpeed={0.0005}
@@ -188,8 +235,8 @@ function SceneContent({
             sceneIndex={6}
             position={[0.2, -2.6, -6]}
             targetWidth={15}
-            desaturate={0.5}
-            maxOpacity={isDark ? 0.9 : 0.85}
+            desaturate={0.25}
+            maxOpacity={isDark ? 0.95 : 0.92}
             envMapIntensity={isDark ? 0.8 : 0.35}
             falloff={1.5}
           />
@@ -205,9 +252,9 @@ function SceneContent({
             sceneIndex={7}
             position={[1.4, -2.7, -6]}
             targetWidth={11}
-            desaturate={0.35}
-            maxOpacity={isDark ? 0.58 : 0.42}
-            envMapIntensity={isDark ? 0.6 : 0.26}
+            desaturate={0.15}
+            maxOpacity={isDark ? 0.82 : 0.78}
+            envMapIntensity={isDark ? 0.65 : 0.32}
             falloff={1.5}
             spinSpeed={0.0006}
           />
@@ -224,7 +271,7 @@ function SceneContent({
             sceneIndex={8}
             position={[0.8, -0.7, -3.5]}
             targetWidth={4.1}
-            maxOpacity={0.82}
+            maxOpacity={0.95}
             envMapIntensity={isDark ? 0.7 : 0.28}
             falloff={1.5}
             spinSpeed={0.0015}
@@ -241,8 +288,8 @@ function SceneContent({
             sceneIndex={9}
             position={[3.1, -1.6, -4.5]}
             targetWidth={4.4}
-            desaturate={0.25}
-            maxOpacity={isDark ? 0.5 : 0.36}
+            desaturate={0.1}
+            maxOpacity={isDark ? 0.75 : 0.7}
             envMapIntensity={isDark ? 0.75 : 0.28}
             falloff={1.4}
             spinSpeed={0.0008}
@@ -263,6 +310,7 @@ export function SceneManager() {
   const isDark = useAuraTheme();
   const reducedMotion = useReducedMotion();
   const lowPower = useLowPowerDevice();
+  useIdleModelPrefetch(!lowPower);
 
   return (
     <Canvas

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "optimize-assets": "tsx scripts/optimize-assets.ts"
+    "optimize-assets": "tsx scripts/optimize-assets.ts",
+    "optimize-3d": "node scripts/optimize-glb.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1"

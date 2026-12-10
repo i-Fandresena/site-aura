@@ -76,6 +76,14 @@ export function Contact() {
             {t.contact.footerNote}
           </p>
         </div>
+
+        <p
+          aria-hidden="true"
+          data-reveal="scroll"
+          className="pointer-events-none -mb-6 text-center font-display text-[26vw] leading-[0.8] font-extrabold tracking-[-0.06em] text-primary-foreground/[0.08] select-none sm:-mb-10 lg:text-[19rem]"
+        >
+          AURA
+        </p>
       </div>
     </footer>
   );

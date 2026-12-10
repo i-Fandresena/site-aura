@@ -1,31 +1,40 @@
 import { useEffect, useState } from "react";
+import { AuraLogo } from "@/components/aura/AuraLogo";
 
+/**
+ * Branded curtain shown in the server-rendered HTML until React hydrates.
+ * It used to wait for `window.load`, which also waits on fonts and every
+ * late asset; the page is usable as soon as it hydrates, so lift it then.
+ */
 export function Preloader() {
-  const [ready, setReady] = useState(false);
+  const [phase, setPhase] = useState<"visible" | "leaving" | "gone">("visible");
 
   useEffect(() => {
-    const onReady = () => setReady(true);
-    if (document.readyState === "complete") {
-      onReady();
-      return undefined;
-    } else {
-      window.addEventListener("load", onReady, { once: true });
-      return () => window.removeEventListener("load", onReady);
-    }
+    const raf = requestAnimationFrame(() => {
+      setPhase("leaving");
+      document.documentElement.setAttribute("data-aura-ready", "");
+    });
+    const timer = window.setTimeout(() => setPhase("gone"), 750);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
   }, []);
 
-  if (ready) return null;
+  if (phase === "gone") return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background">
-      <div className="flex flex-col items-center gap-4">
-        <div className="relative size-12">
-          <div className="absolute inset-0 rounded-full border-2 border-hairline" />
-          <div className="absolute inset-0 rounded-full border-2 border-signal border-t-transparent animate-spin" />
+    <div
+      aria-hidden="true"
+      className={`fixed inset-0 z-[60] flex items-center justify-center bg-background transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+        phase === "leaving" ? "pointer-events-none -translate-y-full opacity-0" : ""
+      }`}
+    >
+      <div className="flex flex-col items-center gap-5">
+        <AuraLogo className="scale-125" />
+        <div className="h-px w-28 overflow-hidden bg-hairline">
+          <div className="h-full w-1/2 animate-[preload-bar_1.1s_ease-in-out_infinite] bg-signal" />
         </div>
-        <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground uppercase">
-          AURA
-        </p>
       </div>
     </div>
   );

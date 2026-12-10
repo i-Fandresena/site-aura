@@ -144,6 +144,12 @@ export const en = {
       "A Madagascar-based team of experienced computer engineers focused on thoughtful, reliable digital work.",
     role: "Experienced computer engineer",
     profileLink: "View portfolio",
+    partnersLabel: "Organizations & projects our engineers have worked with",
+    stats: [
+      { value: 13, label: "Organizations & projects" },
+      { value: 6, label: "Service areas" },
+      { value: 4, label: "Steps from idea to launch" },
+    ],
   },
   contact: {
     index: "08",

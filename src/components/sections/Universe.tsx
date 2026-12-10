@@ -23,7 +23,7 @@ export function Universe() {
         <h2 data-reveal="scroll" className="mt-6 max-w-xl rounded-xl bg-background/75 p-2 text-3xl leading-tight font-semibold tracking-[-0.045em] backdrop-blur-sm sm:text-5xl">
           {t.universe.heading}
         </h2>
-        <p data-reveal="scroll" className="mt-4 max-w-xl rounded-xl bg-background/75 p-2 text-sm leading-relaxed text-muted-foreground backdrop-blur-sm">
+        <p data-reveal="scroll" className="mt-4 max-w-xl rounded-xl bg-background/75 p-2 text-base leading-relaxed font-medium text-muted-foreground backdrop-blur-sm sm:text-lg">
           {t.universe.body}
         </p>
       </div>

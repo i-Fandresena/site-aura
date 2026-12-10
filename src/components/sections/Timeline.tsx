@@ -12,7 +12,7 @@ export function Timeline() {
       ref={sectionRef}
       id="timeline"
       data-scene="timeline"
-      className="relative flex min-h-[100svh] scroll-mt-24 items-center bg-background/25 py-20 backdrop-blur-[1px] sm:py-24"
+      className="relative flex min-h-[100svh] scroll-mt-24 items-center py-20 sm:py-24"
     >
       {/* Kept to the left third on purpose — the skyline runs the full width
           of the frame, and a full-bleed timeline column would cover it. */}
@@ -33,7 +33,7 @@ export function Timeline() {
                 <span className="absolute top-1 -left-[calc(1.5rem+5px)] size-2.5 rounded-full border border-signal bg-signal shadow-[0_0_10px_var(--signal)]" />
                 <p className="font-mono text-xs tracking-[0.25em] text-signal">{m.date}</p>
                 <h3 className="mt-2 font-display text-lg font-bold tracking-wide">{m.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{m.copy}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{m.copy}</p>
               </div>
             ))}
           </div>

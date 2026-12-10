@@ -11,7 +11,7 @@ export function Technology() {
   const sectionRef = useScrollReveal<HTMLElement>();
 
   return (
-    <section ref={sectionRef} id="technology" data-scene="technology" className="relative flex min-h-[100svh] scroll-mt-24 items-center bg-surface/45 px-5 py-20 backdrop-blur-[2px] sm:py-24 lg:px-10">
+    <section ref={sectionRef} id="technology" data-scene="technology" className="relative flex min-h-[100svh] scroll-mt-24 items-center bg-surface/20 px-5 py-20 sm:py-24 lg:px-10">
       <div className="pointer-events-auto mx-auto w-full max-w-[1320px]">
         <div data-reveal="scroll"><SectionLabel index={t.technology.index} title={t.technology.label} /></div>
         <div className="mt-7 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
@@ -33,7 +33,7 @@ export function Technology() {
                   <Icon className="size-5" />
                 </span>
                 <h3 className="mt-7 text-lg font-semibold tracking-tight">{service.title}</h3>
-                <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">{service.copy}</p>
+                <p className="mt-2 max-w-sm text-[15px] leading-6 text-muted-foreground">{service.copy}</p>
               </GlassPanel>
               </div>
             );

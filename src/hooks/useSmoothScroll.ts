@@ -37,7 +37,25 @@ export function useSmoothScroll() {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.1 });
     lenisRef.current = lenis;
 
-    lenis.on("scroll", (instance) => setSceneProgressAtScroll(instance.scroll, getSceneStops()));
+    // Section offsets only change when layout does (lazy sections arriving,
+    // fonts, resize), so cache them instead of measuring ten sections on
+    // every scroll frame.
+    let stops: number[] = [];
+    let dirty = true;
+    const invalidate = () => {
+      dirty = true;
+    };
+    const resizeObserver = new ResizeObserver(invalidate);
+    resizeObserver.observe(document.body);
+    window.addEventListener("resize", invalidate);
+
+    lenis.on("scroll", (instance) => {
+      if (dirty || stops.length === 0) {
+        stops = getSceneStops();
+        dirty = false;
+      }
+      setSceneProgressAtScroll(instance.scroll, stops);
+    });
     lenis.on("scroll", ScrollTrigger.update);
 
     let rafId: number;
@@ -49,6 +67,8 @@ export function useSmoothScroll() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", invalidate);
       lenis.destroy();
       lenisRef.current = null;
     };

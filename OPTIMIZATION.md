@@ -39,13 +39,15 @@ Les fichiers `.glb` dans `public/3D/` sont les plus gros goulots d'étranglement
 
 Ouvrez le modèle dans Blender et appliquez un modifier **Decimate** pour réduire le nombre de faces. Visez < 50 000 triangles pour les props de scène.
 
-### b) Compression de géométrie (Draco)
+### b) Compression (meshopt + textures WebP)
 
 ```bash
-npm run optimize-3d
+npm run optimize-3d -- public/3D/modele.glb chemin/sortie.glb 2048
 ```
 
-(Ce script utilise `@gltf-transform/cli`. En cas d'erreur `colourspace: parameter space not set` sur Windows, utilisez la version desktop de gltf-transform ou un service en ligne.)
+`scripts/optimize-glb.mjs` applique dedup/prune, une simplification légère, la compression géométrique **meshopt** (décodée nativement par `useGLTF`, sans CDN) et des textures **WebP** plafonnées à la taille donnée (1024 par défaut). Il utilise le `sharp` du projet, ce qui évite l’erreur `colourspace: parameter space not set` du CLI sous Windows. Il refuse d’écraser le fichier d’entrée : comparer le résultat avant de remplacer l’original.
+
+Décembre 2026 : les cinq GLB actifs ont été passés par ce script (≈ 62 Mo → ≈ 8 Mo). Skybox en 4096 px, île en 2048 px, les autres en 1024 px. Les originaux restent dans l’historique git.
 
 ### c) Compression de textures
 
@@ -57,7 +59,7 @@ Utilisez [gltf.report](https://gltf.report/) pour :
 
 ### d) Remplacement du modèle le plus lourd
 
-`city_for_my_game.glb` fait 88 MB. C'est normalement lazy-loadé, mais c'est quand même très lourd. Si la scène Le Noyau peut utiliser une version simplifiée, remplacez simplement le fichier dans `public/3D/`.
+Le plus lourd est désormais `ibizone_basic_setup_vers.02.glb` (≈ 5 Mo, contre 32 Mo avant compression). Les modèles sont aussi préchargés pendant les temps morts du navigateur (`useIdleModelPrefetch` dans `SceneManager.tsx`), sauf sur appareils peu puissants ou en mode économie de données.
 
 ## 6. Bonnes pratiques
 

@@ -11,7 +11,7 @@ export function Process() {
   const sectionRef = useScrollReveal<HTMLElement>();
 
   return (
-    <section ref={sectionRef} id="process" data-scene="process" className="relative flex min-h-[100svh] scroll-mt-24 items-center bg-surface/45 px-5 py-20 backdrop-blur-[2px] sm:py-24 lg:px-10">
+    <section ref={sectionRef} id="process" data-scene="process" className="relative flex min-h-[100svh] scroll-mt-24 items-center bg-surface/20 px-5 py-20 sm:py-24 lg:px-10">
       <div className="pointer-events-auto mx-auto w-full max-w-[1320px]">
         <div data-reveal="scroll"><SectionLabel index={t.process.index} title={t.process.label} /></div>
         <div className="mt-7 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
@@ -36,7 +36,7 @@ export function Process() {
                   <span className="font-mono text-xs tracking-widest text-muted-foreground">0{i + 1}</span>
                 </div>
                 <h3 className="mt-7 text-lg font-semibold tracking-tight">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.copy}</p>
+                <p className="mt-2 text-[15px] leading-6 text-muted-foreground">{step.copy}</p>
               </GlassPanel>
               </div>
             );

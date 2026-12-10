@@ -18,7 +18,7 @@ export function Projects() {
           <h2 data-reveal="scroll" className="max-w-2xl text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-5xl">
             {t.projects.heading}
           </h2>
-          <p data-reveal="scroll" className="max-w-md rounded-xl bg-background/75 p-2 text-sm leading-6 text-muted-foreground backdrop-blur-sm">{t.projects.note}</p>
+          <p data-reveal="scroll" className="max-w-md rounded-xl bg-background/75 p-2 text-[15px] leading-6 text-muted-foreground backdrop-blur-sm">{t.projects.note}</p>
         </div>
 
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
@@ -52,7 +52,7 @@ export function Projects() {
                     <ArrowUpRight className="size-4" />
                   </span>
                 </div>
-                <p className="px-2 pb-3 text-sm leading-6 text-muted-foreground">{project.copy}</p>
+                <p className="px-2 pb-3 text-[15px] leading-6 text-muted-foreground">{project.copy}</p>
               </article>
             );
           })}

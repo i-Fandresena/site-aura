@@ -11,7 +11,7 @@ export function Vision() {
       ref={sectionRef}
       id="vision"
       data-scene="vision"
-      className="relative flex min-h-[100svh] scroll-mt-24 flex-col justify-between bg-background/25 py-24 backdrop-blur-[1px] sm:py-28"
+      className="relative flex min-h-[100svh] scroll-mt-24 flex-col justify-between py-24 sm:py-28"
     >
       {/* Headline sits top-left, deliberately narrow — the alien horizon fills
           the rest of the frame instead of hiding behind the text block. */}
@@ -20,7 +20,7 @@ export function Vision() {
         <h2 data-reveal="scroll" className="mt-6 max-w-lg rounded-xl bg-background/75 p-2 text-3xl leading-tight font-semibold tracking-[-0.045em] backdrop-blur-sm sm:text-5xl">
           {t.vision.heading}
         </h2>
-        <p data-reveal="scroll" className="mt-4 max-w-lg rounded-xl bg-background/75 p-2 text-sm leading-relaxed text-muted-foreground backdrop-blur-sm">
+        <p data-reveal="scroll" className="mt-4 max-w-lg rounded-xl bg-background/75 p-2 text-base leading-relaxed font-medium text-muted-foreground backdrop-blur-sm sm:text-lg">
           {t.vision.body}
         </p>
       </div>
@@ -37,7 +37,7 @@ export function Vision() {
             <h3 className="font-display text-lg font-bold tracking-wide text-signal">
               {pillar.title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{pillar.body}</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{pillar.body}</p>
           </GlassPanel>
           </div>
         ))}

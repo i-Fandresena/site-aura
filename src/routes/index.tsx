@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Suspense, lazy } from "react";
 import { Scene3D } from "@/components/3d/Scene3D";
 import { Hero } from "@/components/sections/Hero";
+import { ServicesMarquee } from "@/components/sections/ServicesMarquee";
 import { HudNav } from "@/components/hud/HudNav";
 import { OrbitNav } from "@/components/hud/OrbitNav";
 import { ProgressBar } from "@/components/hud/ProgressBar";
@@ -64,6 +65,7 @@ function Index() {
       <OrbitNav lenisRef={lenisRef} />
       <main className="pointer-events-none relative z-10">
         <Hero />
+        <ServicesMarquee />
         <Suspense fallback={<SectionSkeleton />}>
           <Vision />
           <Universe />

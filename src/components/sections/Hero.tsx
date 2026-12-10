@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { RevealWords } from "@/components/aura/RevealWords";
 
 export function Hero() {
   const { t } = useLanguage();
@@ -17,20 +18,20 @@ export function Hero() {
       <div className="pointer-events-none absolute right-[18%] top-1/2 -z-10 hidden size-[31rem] -translate-y-1/2 rounded-full border border-signal/15 lg:block" />
       <div className="pointer-events-none absolute right-[23%] top-1/2 -z-10 hidden size-[22rem] -translate-y-1/2 rounded-full border border-cyan/20 lg:block" />
 
-      <div className="relative mx-auto grid w-full max-w-[1320px] items-center gap-4 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="pointer-events-auto relative z-10 max-w-2xl">
+      <div className="relative mx-auto grid w-full max-w-[1320px] items-center gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="pointer-events-auto relative z-10 max-w-3xl">
           <p data-reveal="intro" className="inline-flex items-center gap-2 rounded-full border border-hairline bg-card/85 px-4 py-2 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase backdrop-blur-md">
             <span className="size-2 rounded-full bg-signal" />
             {t.hero.eyebrow}
           </p>
 
-          <h1 data-reveal="intro" className="mt-8 text-[3.15rem] leading-[0.99] font-semibold tracking-[-0.065em] sm:text-6xl lg:text-[5.2rem]">
-            <span className="block">{t.hero.titlePre}</span>
-            <span className="mt-1 block text-signal">{t.hero.titleHighlight}</span>
-            <span className="mt-1 block">{t.hero.titlePost}</span>
+          <h1 className="mt-8 text-[3.15rem] leading-[0.99] font-semibold tracking-[-0.065em] sm:text-6xl lg:text-[5.4rem] xl:text-[5.9rem]">
+            <RevealWords text={t.hero.titlePre} delay={0.1} />
+            <RevealWords text={t.hero.titleHighlight} delay={0.28} className="mt-1 text-signal" />
+            <RevealWords text={t.hero.titlePost} delay={0.46} className="mt-1" />
           </h1>
 
-          <p data-reveal="intro" className="mt-7 max-w-xl rounded-xl bg-background/75 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+          <p data-reveal="intro" className="mt-7 max-w-xl text-base leading-7 font-medium text-muted-foreground sm:text-lg sm:leading-8">
             {t.hero.subtitle}
           </p>
 

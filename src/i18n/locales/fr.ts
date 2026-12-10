@@ -145,6 +145,12 @@ export const fr: Dictionary = {
       "Une équipe basée à Madagascar, composée d’ingénieurs en informatique expérimentés et attentive à la qualité de chaque projet.",
     role: "Ingénieur en informatique expérimenté",
     profileLink: "Voir le portfolio",
+    partnersLabel: "Structures & projets accompagnés par nos ingénieurs",
+    stats: [
+      { value: 13, label: "Structures & projets" },
+      { value: 6, label: "Domaines de service" },
+      { value: 4, label: "Étapes, de l’idée au lancement" },
+    ],
   },
   contact: {
     index: "08",
